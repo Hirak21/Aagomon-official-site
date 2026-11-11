@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#faf9f7"/>
+      <stop offset="1" stop-color="#f3f1ec"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2f6bff"/>
+      <stop offset="0.6" stop-color="#3f74e0"/>
+      <stop offset="1" stop-color="#10b981"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.15" cy="0.2" r="0.6">
+      <stop stop-color="#2f6bff" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#2f6bff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.9" cy="0.85" r="0.6">
+      <stop stop-color="#10b981" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow1)"/>
+  <rect width="1200" height="630" fill="url(#glow2)"/>
+
+  <!-- logo -->
+  <g transform="translate(96,110)">
+    <rect width="80" height="80" rx="22" fill="url(#mark)"/>
+    <path d="M28 58V37.5a14 14 0 0 1 28 0V58" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M22 58h28" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+  </g>
+
+  <text x="200" y="172" font-family="Manrope, Arial, sans-serif" font-size="52" font-weight="800" fill="#16181d">Aagomon</text>
+
+  <text x="96" y="330" font-family="Manrope, Arial, sans-serif" font-size="68" font-weight="800" fill="#16181d">Hotel operations,</text>
+  <text x="96" y="408" font-family="Manrope, Arial, sans-serif" font-size="68" font-weight="800" fill="#1f54e6">without the chaos.</text>
+
+  <text x="96" y="476" font-family="Manrope, Arial, sans-serif" font-size="30" font-weight="500" fill="#6b7280">Reservations, check-in, rooms, billing &amp; reports — in one calm place.</text>
+
+  <text x="96" y="560" font-family="Manrope, Arial, sans-serif" font-size="26" font-weight="700" fill="#2f6bff">aagomon.com  ·  Pilot Program</text>
+</svg>

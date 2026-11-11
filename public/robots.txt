@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Legal & policy pages are low-value for search; kept out of the index.
+Disallow: /legal/
+
+Sitemap: https://www.aagomon.com/sitemap.xml

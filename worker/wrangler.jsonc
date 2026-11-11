@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "aagomon-pilot-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-06-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "aagomon-pilot",
+      "database_id": "REPLACE_WITH_YOUR_D1_ID",
+      "migrations_dir": "./migrations"
+    }
+  ],
+  "vars": {
+    "NOTIFY_EMAIL": "hello@aagomon.com",
+    "ALLOWED_ORIGIN": "https://www.aagomon.com"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

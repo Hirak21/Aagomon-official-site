@@ -1,0 +1,10 @@
+# Local development secrets (gitignored). Copy to `.dev.vars` and fill in.
+# `wrangler dev` reads `.dev.vars` automatically.
+#
+# For production, set the secret instead:
+#   wrangler secret put RESEND_API_KEY
+# and adjust NOTIFY_EMAIL / ALLOWED_ORIGIN in wrangler.jsonc (vars).
+
+RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxxxxxx
+NOTIFY_EMAIL=hello@aagomon.com
+ALLOWED_ORIGIN=http://localhost:5173
