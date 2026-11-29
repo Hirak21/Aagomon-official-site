@@ -1,0 +1,330 @@
+/* AAGOMON visual tokens — aligned to the approved dashboard reference */
+:root {
+  --aagomon-logo-brown: #4B1C03;
+  --aagomon-brand: #5B160D;
+  --aagomon-brand-hover: #431007;
+  --aagomon-brand-soft: #F8EDE3;
+  --aagomon-logo-panel: #FFF8EE;
+  --aagomon-canvas: #FCFBF9;
+  --aagomon-surface: #FFFFFF;
+  --aagomon-surface-muted: #FAF8F6;
+  --aagomon-text: #2B1A16;
+  --aagomon-text-muted: #756C68;
+  --aagomon-border: #EAE5E1;
+  --aagomon-gold: #C58D43;
+  --aagomon-success: #2F8657;
+  --aagomon-info: #356FAE;
+  --aagomon-warning: #B98232;
+  --aagomon-danger: #B34B43;
+
+  --aagomon-font: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --aagomon-radius-card: 13px;
+  --aagomon-radius-nav: 12px;
+  --aagomon-radius-button: 10px;
+  --aagomon-shadow-card:
+    0 1px 3px rgba(43, 26, 22, 0.05),
+    0 5px 16px rgba(43, 26, 22, 0.025);
+
+  --aagomon-sidebar-width: 270px;
+  --aagomon-sidebar-logo-width: 150px;
+}
+
+/* Apply these only to the app shell; preserve the existing component behavior */
+.aagomon-app {
+  color: var(--aagomon-text);
+  background: var(--aagomon-canvas);
+  font-family: var(--aagomon-font);
+}
+
+.aagomon-sidebar {
+  width: var(--aagomon-sidebar-width);
+  background: var(--aagomon-surface);
+  border-right: 1px solid var(--aagomon-border);
+}
+
+/* Sidebar logo header: cream panel, logo centred, sized by its own aspect
+   ratio so it is never stretched, clipped or letterboxed. */
+.aagomon-sidebar-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  background: var(--aagomon-logo-panel);
+  border-bottom: 1px solid var(--aagomon-border);
+  overflow: hidden;
+}
+
+.aagomon-sidebar-brand img,
+.aagomon-sidebar-brand__logo {
+  display: block;
+  width: 100%;
+  max-width: var(--aagomon-sidebar-logo-width);
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+}
+
+.aagomon-nav {
+  padding: 32px 8px 12px;
+}
+
+.aagomon-nav-item {
+  min-height: 56px;
+  border-radius: var(--aagomon-radius-nav);
+  color: var(--aagomon-text);
+  background: transparent;
+  transition: background-color 150ms ease, color 150ms ease;
+  font-size: 11px;
+  padding: 0 8px;
+}
+
+.aagomon-nav-item:hover:not([aria-current="page"]) {
+  background: var(--aagomon-brand-soft);
+  color: var(--aagomon-text);
+}
+
+.aagomon-nav-item[aria-current="page"],
+.aagomon-nav-item[data-active="true"] {
+  color: #FFFFFF;
+  background: var(--aagomon-brand);
+}
+
+.aagomon-nav-item[aria-current="page"] svg,
+.aagomon-nav-item[data-active="true"] svg {
+  color: #FFFFFF;
+}
+
+.aagomon-card {
+  background: var(--aagomon-surface);
+  border: 1px solid var(--aagomon-border);
+  border-radius: var(--aagomon-radius-card);
+  box-shadow: var(--aagomon-shadow-card);
+}
+
+.aagomon-primary-button {
+  color: #FFFFFF;
+  background: var(--aagomon-brand);
+  border-radius: var(--aagomon-radius-button);
+}
+
+.aagomon-primary-button:hover {
+  background: var(--aagomon-brand-hover);
+}
+
+@media (max-width: 900px) {
+  :root {
+    --aagomon-sidebar-width: 248px;
+    --aagomon-sidebar-logo-width: 140px;
+  }
+}
+
+/* Tailwind directives */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  AAGOMON Design System - Premium Hospitality Operations
+  Palette: logo brown, brand maroon, soft brand surface, warm cream
+  All values HSL space-separated for Tailwind hsl() consumption.
+*/
+
+@layer base {
+    :root {
+        --background: 36 2% 97%;       /* Warm Cream #FAF8F5 */
+        --foreground: 28 66% 18%;      /* Soil Brown #362212 */
+        --card: 0 0% 100%;
+        --card-foreground: 28 66% 18%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 28 66% 18%;
+
+        --primary: 28 66% 18%;         /* Soil Brown */
+        --primary-foreground: 36 2% 97%;
+        --secondary: 36 2% 94%;
+        --secondary-foreground: 28 30% 35%;
+        --muted: 39 15% 88%;           /* Sand Beige */
+        --muted-foreground: 28 26% 42%; /* #87694F — 5.0:1 on canvas, WCAG AA */
+        --accent: 42 60% 93%;
+        --accent-foreground: 28 66% 26%;
+
+        --gold: 41 62% 54%;            /* Brass Gold #C59E4B */
+        --gold-strong: 41 70% 44%;
+        --gold-soft: 42 60% 93%;
+        --gold-foreground: 36 2% 98%;
+
+        /* AAGOMON brand accents (warm maroon) — approved sidebar/dashboard palette */
+        --brand: 7 75% 20%;            /* #5B160D */
+        --brand-hover: 7 77% 16%;      /* #431007 */
+        --brand-soft: 30 44% 95%;      /* #F8EDE3 subtle hover surface */
+
+        /* Desktop sidebar navigation on the light app shell.
+           --sidebar* stays reserved for dark surfaces (login, hero cards). */
+        --nav-idle: 20 20% 32%;        /* #4A3B33 — 10.7:1 on white */
+
+        --success: 152 48% 32%;
+        --success-soft: 150 42% 93%;
+        --warning: 33 92% 33%;         /* darkened: 5.2:1 on white, 4.6:1 on warning-soft */
+        --warning-soft: 42 92% 92%;
+        --destructive: 357 87% 44%;    /* Crimson Red #C91A24 */
+        --destructive-foreground: 36 2% 97%;
+        --destructive-soft: 357 60% 95%;
+        --info: 212 64% 40%;
+        --info-soft: 212 60% 94%;
+        --clean: 182 46% 30%;
+        --clean-soft: 182 42% 93%;
+
+        --sidebar: 222 46% 10%;        /* deep navy app shell - REMOVED per brand guidelines */
+        --sidebar-hover: 221 40% 16%;
+        --sidebar-foreground: 218 20% 78%;
+        --sidebar-active: 40 30% 97%;
+
+        --border: 39 15% 84%;          /* Sand Beige */
+        --input: 39 15% 80%;
+        --ring: 41 62% 54%;
+        --radius: 0.75rem;
+
+        --chart-1: 28 66% 24%;
+        --chart-2: 41 62% 54%;
+        --chart-3: 152 48% 32%;
+        --chart-4: 212 64% 40%;
+        --chart-5: 357 87% 44%;
+
+        --shadow-card: 0 1px 2px hsl(28 66% 18% / 0.06), 0 4px 16px -4px hsl(28 66% 18% / 0.08);
+        --shadow-raised: 0 8px 30px -8px hsl(28 66% 18% / 0.18);
+        --transition-smooth: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .dark {
+        /* Dark Gray shell: warm-neutral ladder (hue 30, sat 4-6%) so the theme
+           reads as dark gray while still matching the warm brand. */
+        --background: 30 5% 9%;
+        --foreground: 36 2% 94%;
+        --card: 30 5% 12%;
+        --card-foreground: 36 2% 94%;
+        --popover: 30 5% 12%;
+        --popover-foreground: 36 2% 94%;
+        --primary: 36 2% 96%;
+        --primary-foreground: 30 5% 12%;
+        --secondary: 30 4% 17%;
+        --secondary-foreground: 36 2% 94%;
+        --muted: 30 4% 17%;
+        --muted-foreground: 36 2% 64%;
+        --accent: 30 4% 19%;
+        --accent-foreground: 41 62% 80%;
+        --gold: 41 62% 60%;
+        --gold-strong: 41 66% 58%;
+        --gold-soft: 30 5% 18%;
+        --brand: 7 68% 34%;
+        --brand-hover: 7 70% 40%;
+        --brand-soft: 30 6% 18%;
+        --nav-idle: 36 2% 68%;
+        --success: 150 45% 45%;
+        --success-soft: 152 35% 14%;
+        --warning: 38 90% 52%;
+        --warning-soft: 36 60% 14%;
+        --destructive: 357 87% 52%;
+        --destructive-soft: 357 60% 15%;
+        --info: 212 70% 60%;
+        --info-soft: 212 45% 15%;
+        --clean: 182 45% 45%;
+        --clean-soft: 182 35% 13%;
+        --border: 30 5% 21%;
+        --input: 30 5% 25%;
+        --ring: 41 62% 60%;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    html {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 15px;
+    }
+    .font-display {
+        font-family: 'Lora Variable', 'Noto Serif Bengali', Georgia, serif;
+    }
+    .font-assamese {
+        font-family: 'Noto Serif Bengali', 'Lora Variable', Georgia, serif;
+    }
+}
+
+@layer base {
+    [data-debug-wrapper="true"] {
+        display: contents !important;
+    }
+}
+
+@layer utilities {
+    .shadow-card {
+        box-shadow: var(--shadow-card);
+    }
+    .shadow-raised {
+        box-shadow: var(--shadow-raised);
+    }
+    .tabular {
+        font-variant-numeric: tabular-nums;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+}
+
+/* Subtle grain for premium surfaces */
+.grain::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+}
+
+/* Focus visibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+}
+
+button,
+a {
+    transition: background-color var(--transition-smooth), color var(--transition-smooth), border-color var(--transition-smooth), box-shadow var(--transition-smooth), opacity var(--transition-smooth);
+}
+
+/* Print support: only .print-area is visible when printing */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    .print-area,
+    .print-area * {
+        visibility: visible;
+    }
+    .print-area {
+        position: absolute !important;
+        left: 0;
+        top: 0;
+        width: 100%;
+        max-height: none !important;
+        overflow: visible !important;
+        box-shadow: none !important;
+        border: none !important;
+    }
+    .no-print {
+        display: none !important;
+    }
+}
