@@ -6,11 +6,7 @@ import { vi } from 'vitest';
 vi.mock('@/components/Logo', () => ({ Logo: () => <span>Aagomon</span> }), { virtual: true });
 vi.mock('@/components/ui/button', () => ({ Button: ({ children }) => children }), { virtual: true });
 vi.mock('@/assets/brand/aagomon-lockup.png', () => ({ default: 'brand-lockup.png' }), { virtual: true });
-vi.mock('@/assets/landing/aagomon-reception-hero.jpg', () => ({ default: 'hero.jpg' }), { virtual: true });
-vi.mock('@/assets/landing/aagomon-reception-hero-480.webp', () => ({ default: 'hero-480.webp' }), { virtual: true });
-vi.mock('@/assets/landing/aagomon-reception-hero-768.webp', () => ({ default: 'hero-768.webp' }), { virtual: true });
-vi.mock('@/assets/landing/aagomon-reception-hero-1152.webp', () => ({ default: 'hero-1152.webp' }), { virtual: true });
-vi.mock('@/assets/landing/aagomon-reception-hero-1536.webp', () => ({ default: 'hero-1536.webp' }), { virtual: true });
+vi.mock('@/assets/brand/aagomon-mark-dark.png', () => ({ default: 'brand-mark-dark.png' }), { virtual: true });
 
 vi.mock(
   'react-router-dom',
@@ -45,29 +41,36 @@ describe('LandingPage', () => {
     delete global.IS_REACT_ACT_ENVIRONMENT;
   });
 
-  it('renders the required public calls to action and sign-in route', () => {
+  it('renders the centered AaaS hero headline, public calls to action, and sign-in route', () => {
     const links = [...container.querySelectorAll('a')];
     const hrefFor = (label) => links.find((link) => link.textContent.includes(label))?.getAttribute('href');
 
-    expect(container.querySelector('h1')?.textContent).toContain('Every room. Every guest. Every shift.');
+    expect(container.querySelector('h1')?.textContent).toContain('Hospitality runs itself.');
+    expect(container.querySelector('h1')?.textContent).toContain('Your desk stays calm.');
     expect(hrefFor('Book a Live Demo')).toBe('/contact');
-    expect(hrefFor('See How It Works')).toBe('/workflow');
+    expect(hrefFor('Try Live Sandbox')).toBe('#workbench');
+    expect(hrefFor('Workflow')).toBe('/workflow');
     expect(hrefFor('Sign In')).toBe('/login');
   });
 
-  it('uses responsive local image sources with stable dimensions and meaningful text', () => {
-    const source = container.querySelector('picture source[type="image/webp"]');
-    const image = container.querySelector('picture img');
+  it('renders HeroAgentStage without photo sticker cards and switches guest language live', () => {
+    expect(container.querySelector('[data-testid="hero-brand-seal"]')).toBeNull();
+    expect(container.querySelector('picture img')).toBeNull();
 
-    expect(source?.getAttribute('srcset')).toMatch(/480w.*768w.*1152w.*1536w/);
-    expect(source?.getAttribute('sizes')).toContain('calc(100vw - 40px)');
-    expect(image?.getAttribute('width')).toBe('1536');
-    expect(image?.getAttribute('height')).toBe('1048');
-    expect(image?.getAttribute('alt')).toContain('Aagomon reception desk');
-    expect(container.querySelector('[data-testid="hero-brand-seal"]')).toBeTruthy();
-    expect(container.textContent).toContain('Namaskar');
-    expect(container.textContent).toContain('Room status');
-    expect(container.textContent).toContain('Operations in sync');
+    const stage = container.querySelector('[data-testid="hero-agent-stage"]');
+    expect(stage).toBeTruthy();
+    expect(stage?.textContent).toContain('Autonomous Engine Active');
+    expect(stage?.textContent).toContain('Room 101');
+    expect(stage?.textContent).toContain('482910');
+    expect(stage?.textContent).toContain('0 desk clicks required');
+
+    const englishBtn = stage?.querySelector('button[aria-label="Preview English WhatsApp message"]');
+    expect(englishBtn).toBeTruthy();
+    act(() => {
+      englishBtn.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    });
+    expect(englishBtn?.getAttribute('aria-pressed')).toBe('true');
+    expect(stage?.textContent).toContain('Placed a 15-min ACID hold');
   });
 
   it('has a footer with privacy, terms, contact and the parent company', () => {

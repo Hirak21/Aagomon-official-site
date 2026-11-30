@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Loader2, Mail, MapPin, Phone } from 'lucide-react';
 import { api, errMsg } from '@/lib/api';
+import { SeoHead } from '@/components/seo/SeoHead';
+import { breadcrumbJsonLd, webPageJsonLd } from '@/lib/seo';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -69,6 +71,24 @@ export default function ContactPage() {
 
   return (
     <div className="animate-fade-up">
+      <SeoHead
+        title="Book a Live Demo | Aagomon Hospitality OS"
+        description="Schedule a thirty-minute walkthrough configured around your hotel, guest house, or homestay room list with Nilachal Tech Solutions in Guwahati."
+        path="/contact"
+        jsonLd={[
+          webPageJsonLd({
+            type: 'ContactPage',
+            name: 'Book an Aagomon Live Demo',
+            description: 'Request a tailored demo of Aagomon Hospitality Operations System.',
+            path: '/contact',
+          }),
+          breadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Contact', path: '/contact' },
+          ]),
+        ]}
+      />
+
       <section className="border-b border-border/80">
         <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
           <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-gold-strong">
@@ -103,14 +123,14 @@ export default function ContactPage() {
               <Button
                 type="button"
                 variant="outline"
-                className="mt-6 border-gold-strong bg-card font-bold text-primary hover:bg-gold-soft"
+                className="mt-6 min-h-11 border-gold-strong bg-card font-bold text-primary hover:bg-gold-soft"
                 onClick={() => setSent(false)}
               >
                 Send another enquiry
               </Button>
             </div>
           ) : (
-            <form onSubmit={submit} noValidate className="space-y-4" data-testid="contact-form">
+            <form onSubmit={submit} noValidate className="space-y-4 rounded-2xl border border-border bg-card p-6 shadow-card sm:p-8" data-testid="contact-form">
               {failure && (
                 <p role="alert" className="rounded-lg border border-destructive/50 bg-destructive/10 px-4 py-3 text-sm font-semibold text-destructive">
                   {failure}
@@ -119,18 +139,18 @@ export default function ContactPage() {
 
               <div>
                 <FieldLabel htmlFor="enquiry-name" required>Your name</FieldLabel>
-                <Input id="enquiry-name" value={form.name} onChange={set('name')} autoComplete="name" aria-invalid={!!errors.name} />
+                <Input id="enquiry-name" value={form.name} onChange={set('name')} autoComplete="name" aria-invalid={!!errors.name} className="min-h-11" />
                 {errors.name && <p role="alert" className="mt-1.5 text-xs font-semibold text-destructive">{errors.name}</p>}
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <FieldLabel htmlFor="enquiry-phone">Phone</FieldLabel>
-                  <Input id="enquiry-phone" type="tel" value={form.phone} onChange={set('phone')} autoComplete="tel" aria-invalid={!!errors.contact} />
+                  <Input id="enquiry-phone" type="tel" value={form.phone} onChange={set('phone')} autoComplete="tel" aria-invalid={!!errors.contact} className="min-h-11" />
                 </div>
                 <div>
                   <FieldLabel htmlFor="enquiry-email">Email</FieldLabel>
-                  <Input id="enquiry-email" type="email" value={form.email} onChange={set('email')} autoComplete="email" aria-invalid={!!errors.email} />
+                  <Input id="enquiry-email" type="email" value={form.email} onChange={set('email')} autoComplete="email" aria-invalid={!!errors.email} className="min-h-11" />
                   {errors.email && <p role="alert" className="mt-1.5 text-xs font-semibold text-destructive">{errors.email}</p>}
                 </div>
               </div>
@@ -139,11 +159,11 @@ export default function ContactPage() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <FieldLabel htmlFor="enquiry-property">Property name</FieldLabel>
-                  <Input id="enquiry-property" value={form.property_name} onChange={set('property_name')} autoComplete="organization" />
+                  <Input id="enquiry-property" value={form.property_name} onChange={set('property_name')} autoComplete="organization" className="min-h-11" />
                 </div>
                 <div>
                   <FieldLabel htmlFor="enquiry-rooms">Number of rooms</FieldLabel>
-                  <Input id="enquiry-rooms" type="number" min="0" max="9999" value={form.room_count} onChange={set('room_count')} inputMode="numeric" />
+                  <Input id="enquiry-rooms" type="number" min="0" max="9999" value={form.room_count} onChange={set('room_count')} inputMode="numeric" className="min-h-11" />
                 </div>
               </div>
 
@@ -199,7 +219,7 @@ export default function ContactPage() {
               </li>
               <li className="flex items-start gap-2.5">
                 <Mail aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-gold-strong" />
-                <Link to="/privacy" className="font-semibold text-foreground hover:text-gold-strong">
+                <Link to="/privacy" className="inline-flex min-h-11 items-center font-semibold text-foreground hover:text-gold-strong">
                   Read how we handle your data
                 </Link>
               </li>

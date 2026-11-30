@@ -8,6 +8,7 @@ const vendorChunk = (id: string): string | undefined => {
   if (/[\\/]node_modules[\\/]@radix-ui[\\/]/.test(id)) return 'radix';
   if (/[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/.test(id)) return 'react';
   if (/[\\/]node_modules[\\/]react-router/.test(id)) return 'router';
+  if (/[\\/]node_modules[\\/](gsap|@gsap)[\\/]/.test(id)) return 'gsap';
   if (/[\\/]node_modules[\\/]sonner[\\/]/.test(id)) return 'sonner';
   if (/[\\/]node_modules[\\/]lucide-react[\\/]/.test(id)) return 'icons';
   if (/[\\/]node_modules[\\/]axios[\\/]/.test(id)) return 'axios';

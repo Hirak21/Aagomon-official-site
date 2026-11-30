@@ -1,8 +1,12 @@
+import { SeoHead } from '@/components/seo/SeoHead';
+import { breadcrumbJsonLd, webPageJsonLd } from '@/lib/seo';
+
 // Privacy and terms for the public site. Honest pilot-stage wording: no
 // claims of certifications or compliance programmes that do not exist.
 
 const PRIVACY = {
   title: 'Privacy Policy',
+  path: '/privacy',
   updated: 'Last updated: November 2026',
   intro:
     'This policy explains what Nilachal Tech Solutions (NTS), Guwahati, Assam collects through the Aagomon website and hospitality operations system, and why.',
@@ -51,6 +55,7 @@ const PRIVACY = {
 
 const TERMS = {
   title: 'Terms of Service',
+  path: '/terms',
   updated: 'Last updated: November 2026',
   intro:
     'These terms cover your use of the Aagomon website and, where you are a customer, the Aagomon hospitality operations system operated by Nilachal Tech Solutions (NTS), Guwahati, Assam.',
@@ -117,6 +122,23 @@ export default function LegalPage({ kind = 'privacy' }) {
 
   return (
     <div className="animate-fade-up">
+      <SeoHead
+        title={`${doc.title} | Aagomon Hospitality OS`}
+        description={doc.intro}
+        path={doc.path}
+        jsonLd={[
+          webPageJsonLd({
+            name: `Aagomon ${doc.title}`,
+            description: doc.intro,
+            path: doc.path,
+          }),
+          breadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: doc.title, path: doc.path },
+          ]),
+        ]}
+      />
+
       <section className="border-b border-border/80">
         <div className="mx-auto max-w-3xl px-5 py-12 sm:px-8 sm:py-16">
           <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-gold-strong">

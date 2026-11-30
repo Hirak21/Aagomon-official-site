@@ -1,6 +1,8 @@
-import { Link } from 'react-router-dom';
-import { ArrowRight, Check, IndianRupee } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { useState } from 'react';
+import { Check, IndianRupee } from 'lucide-react';
+import { ClosingCtaBand } from '@/components/marketing/ClosingCtaBand';
+import { SeoHead } from '@/components/seo/SeoHead';
+import { breadcrumbJsonLd, webPageJsonLd } from '@/lib/seo';
 
 // AGENTS §15: these are the expected pricing direction, not final list
 // prices. Nothing here claims a subscription is billed today — the pilot
@@ -11,14 +13,24 @@ const PLANS = [
     monthly: '₹1,499',
     yearly: '₹14,999',
     limit: 'Up to 15 rooms',
-    features: ['All pilot modules', 'Roles & audit logs', 'Reports & exports', 'Setup and staff onboarding'],
+    features: [
+      'Core Autonomous PMS, Arrival PINs, KYC & Split Billing',
+      'Self-dispatching SLA Agent Tickets & Housekeeping queue',
+      'Roles, audit logs, reports & exports',
+      'Setup and staff onboarding',
+    ],
   },
   {
     name: 'Standard',
     monthly: '₹2,499',
     yearly: '₹24,999',
     limit: 'Up to 30 rooms',
-    features: ['Everything in Starter', 'Larger room inventory', 'Priority support', 'Monthly operations report'],
+    features: [
+      'Everything in Starter + larger room inventory',
+      'Trilingual WhatsApp Booking & Service Agent toggle (AS / HI / EN)',
+      '2-Way OTA iCal Sync & Website Connector support',
+      'Priority support & monthly operations report',
+    ],
     featured: true,
   },
 ];
@@ -26,21 +38,40 @@ const PLANS = [
 const PACKS = [
   {
     name: 'Aagomon Operations Pack',
-    body: 'Software + setup + staff onboarding + support + monthly report.',
+    body: 'AaaS deployment + setup + staff onboarding + support + monthly report.',
   },
   {
     name: 'Aagomon Growth Pack',
-    body: 'Operations Pack + Google Business Profile + review support + website updates + direct-booking enquiry flow + local SEO monitoring.',
+    body: 'Operations Pack + Google Business Profile + review support + website updates + direct-booking Website Connector + local SEO monitoring.',
   },
 ];
 
 export default function PricingPage() {
+  const [billingCycle, setBillingCycle] = useState('monthly');
+
   return (
     <div className="animate-fade-up">
+      <SeoHead
+        title="Pricing & Deployment | Aagomon AaaS Hospitality Platform"
+        description="Straightforward indicative pricing to deploy Aagomon AaaS for properties of 5–40 rooms: Starter ₹1,499/month, Standard ₹2,499/month, and assisted onboarding."
+        path="/pricing"
+        jsonLd={[
+          webPageJsonLd({
+            name: 'Aagomon AaaS Pricing',
+            description: 'Starter and Standard deployment plans for independent hotels and guest houses.',
+            path: '/pricing',
+          }),
+          breadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Pricing', path: '/pricing' },
+          ]),
+        ]}
+      />
+
       <section className="border-b border-border/80">
         <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
           <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-gold-strong">
-            Pricing
+            Pricing · Deploy Aagomon AaaS
           </p>
           <h1 className="mt-4 max-w-3xl font-display text-3xl font-semibold leading-[1.08] tracking-[-0.02em] text-primary sm:text-4xl lg:text-5xl">
             Straightforward pricing for properties of 5–40 rooms.
@@ -58,9 +89,42 @@ export default function PricingPage() {
       </section>
 
       <section aria-labelledby="plans-title" className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
-        <h2 id="plans-title" className="font-display text-2xl font-semibold text-primary sm:text-3xl">
-          Plans
-        </h2>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <h2 id="plans-title" className="font-display text-2xl font-semibold text-primary sm:text-3xl">
+            Plans
+          </h2>
+          <div
+            role="group"
+            aria-label="Billing cycle display"
+            className="inline-flex rounded-full border border-border bg-card p-1"
+          >
+            <button
+              type="button"
+              aria-pressed={billingCycle === 'monthly'}
+              onClick={() => setBillingCycle('monthly')}
+              className={`min-h-10 rounded-full px-4 text-xs font-bold ${
+                billingCycle === 'monthly'
+                  ? 'bg-primary text-primary-foreground'
+                  : 'text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              Monthly
+            </button>
+            <button
+              type="button"
+              aria-pressed={billingCycle === 'yearly'}
+              onClick={() => setBillingCycle('yearly')}
+              className={`min-h-10 rounded-full px-4 text-xs font-bold ${
+                billingCycle === 'yearly'
+                  ? 'bg-primary text-primary-foreground'
+                  : 'text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              Yearly (2 months saved)
+            </button>
+          </div>
+        </div>
+
         <ul className="mt-8 grid gap-4 lg:grid-cols-2">
           {PLANS.map((plan) => (
             <li
@@ -72,11 +136,17 @@ export default function PricingPage() {
                 <span className="rounded-full border border-border px-2.5 py-1 text-xs font-bold text-muted-foreground">{plan.limit}</span>
               </div>
               <p className="mt-4 flex items-baseline gap-1.5">
-                <span className="font-display text-4xl font-semibold tracking-tight text-primary">{plan.monthly}</span>
-                <span className="text-sm font-semibold text-muted-foreground">/month</span>
+                <span className="tabular font-display text-4xl font-semibold tracking-tight text-primary">
+                  {billingCycle === 'monthly' ? plan.monthly : plan.yearly}
+                </span>
+                <span className="text-sm font-semibold text-muted-foreground">
+                  {billingCycle === 'monthly' ? '/month' : '/year'}
+                </span>
               </p>
-              <p className="mt-1 text-sm font-semibold text-gold-strong">
-                or {plan.yearly}/year
+              <p className="tabular mt-1 text-sm font-semibold text-gold-strong">
+                {billingCycle === 'monthly'
+                  ? `or ${plan.yearly}/year`
+                  : `(${plan.monthly}/month equivalent)`}
               </p>
               <ul className="mt-5 space-y-2.5">
                 {plan.features.map((feature) => (
@@ -107,7 +177,7 @@ export default function PricingPage() {
             Service packs
           </h2>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
-            Optional Nilachal Tech Solutions service layers around the software.
+            Optional Nilachal Tech Solutions service layers around Aagomon AaaS.
           </p>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2">
             {PACKS.map((pack) => (
@@ -125,20 +195,10 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
-        <div className="rounded-2xl border border-gold/40 bg-card p-6 shadow-raised sm:p-8">
-          <h2 className="font-display text-2xl font-semibold text-primary sm:text-3xl">
-            Get the exact quote for your property
-          </h2>
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
-            Tell us your room count and current setup — we will confirm the
-            plan, setup scope and pilot terms before anything is committed.
-          </p>
-          <Button asChild size="lg" className="mt-6 min-h-12 px-6 text-sm font-bold shadow-raised">
-            <Link to="/contact">Book a Live Demo <ArrowRight aria-hidden="true" /></Link>
-          </Button>
-        </div>
-      </section>
+      <ClosingCtaBand
+        heading="Get the exact quote for your property"
+        body="Tell us your room count and which AaaS agents (WhatsApp Concierge, 2-Way OTA iCal, Website Connector, 2026 GST) you want activated — we will confirm exact terms upfront."
+      />
     </div>
   );
 }

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#FAF8F5" />
+  <rect x="48" y="48" width="1104" height="534" rx="24" fill="#FFFFFF" stroke="#DCD8D0" stroke-width="2" />
+  <rect x="96" y="108" width="320" height="40" rx="20" fill="#F8F1E2" stroke="#D2A441" />
+  <text x="256" y="134" text-anchor="middle" fill="#845B15" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="800" letter-spacing="2">AaaS · AGENT-AS-A-SERVICE</text>
+  <text x="96" y="250" fill="#4C2C10" font-family="Lora, Georgia, serif" font-size="60" font-weight="600">Old SaaS gives buttons.</text>
+  <text x="96" y="324" fill="#845B15" font-family="Lora, Georgia, serif" font-size="60" font-weight="600">Aagomon does the work.</text>
+  <text x="96" y="408" fill="#80644B" font-family="Inter, system-ui, sans-serif" font-size="24" font-weight="500">WhatsApp Concierge (AS/HI/EN) · SLA Tickets · 2-Way iCal · Cash/UPI Splits</text>
+  <rect x="96" y="476" width="268" height="52" rx="10" fill="#59160D" />
+  <text x="230" y="509" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700">www.aagomon.com</text>
+  <text x="404" y="509" fill="#4C2C10" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600">Autonomous Hospitality AaaS · Nilachal Tech Solutions</text>
+</svg>
