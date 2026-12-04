@@ -58,6 +58,7 @@ fs.mkdirSync(screenshotDir, { recursive: true });
 
 const viewports = [
   { name: 'desktop', width: 1440, height: 900 },
+  { name: 'tablet', width: 768, height: 1024 },
   { name: 'mobile', width: 390, height: 844 },
 ];
 
@@ -164,8 +165,24 @@ try {
         }
 
         const placeholderRegex =
-          /\b(lorem ipsum|placeholder text|coming soon|john doe|jane doe|example\.com)\b/i;
-        const placeholderMatch = bodyText.match(placeholderRegex);
+          /\b(lorem ipsum|placeholder text|john doe|jane doe|example\.com)\b/i;
+        let placeholderMatch = bodyText.match(placeholderRegex);
+
+        // Allow explicitly badged roadmap statuses on substantive pages while
+        // still failing unbadged "coming soon" strings or thin stub pages.
+        if (!placeholderMatch) {
+          const clone = document.body?.cloneNode(true);
+          if (clone) {
+            clone.querySelectorAll('[data-roadmap-status="coming-soon"]').forEach((node) => node.remove());
+            const unbadgedText = (clone.innerText || '').trim();
+            const unbadgedMatch = unbadgedText.match(/\bcoming soon\b/i);
+            const mainEl = document.querySelector('main');
+            const isThinStubPage = (mainEl?.innerText || '').trim().length < 400;
+            if (unbadgedMatch || (isThinStubPage && /\bcoming soon\b/i.test(bodyText))) {
+              placeholderMatch = unbadgedMatch || bodyText.match(/\bcoming soon\b/i);
+            }
+          }
+        }
 
         const deadLinks = Array.from(document.querySelectorAll('a'))
           .filter((a) => {

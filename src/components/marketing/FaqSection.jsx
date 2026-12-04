@@ -4,15 +4,19 @@ import { ArrowRight, Plus } from 'lucide-react';
 import { HOME_FAQS } from '@/data/marketingContent';
 import { useGsapReveal } from '@/lib/useGsapReveal';
 
+/**
+ * Shared Warm Alabaster FAQ section continuing the Act V daylight contrast band.
+ */
 export function FaqSection() {
   const sectionRef = useRef(null);
   useGsapReveal(sectionRef);
 
   return (
     <section
+      data-surface="daylight"
       ref={sectionRef}
       aria-labelledby="faq-title"
-      className="border-t border-border bg-background py-20 sm:py-28"
+      className="border-t border-border bg-background py-20 text-foreground sm:py-28"
     >
       <div className="mx-auto grid max-w-7xl items-start gap-10 px-5 sm:px-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
         <div data-reveal className="lg:sticky lg:top-24">
@@ -23,11 +27,11 @@ export function FaqSection() {
             id="faq-title"
             className="mt-3 font-display text-3xl font-semibold leading-[1.1] tracking-[-0.025em] text-primary sm:text-4xl"
           >
-            Straight answers before you deploy.
+            Straight answers before you onboard.
           </h2>
           <p className="mt-4 max-w-[46ch] text-base leading-7 text-muted-foreground">
-            Clear terms on AaaS automation, pilot pricing, split payments,
-            2-way OTA sync, and data ownership.
+            Clear terms on what runs in production today, what sits on the roadmap,
+            pilot pricing, split payments, and data ownership.
           </p>
           <div className="mt-6 flex flex-wrap gap-5">
             <Link
@@ -49,8 +53,13 @@ export function FaqSection() {
 
         <div data-reveal className="divide-y divide-border border-y border-border">
           {HOME_FAQS.map((item, idx) => (
-            <details key={item.question} open={idx === 0} className="group">
-              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-4 text-left text-sm font-bold text-primary sm:text-base [&::-webkit-details-marker]:hidden">
+            <details
+              key={item.question}
+              open={idx === 0}
+              data-roadmap-status={/coming soon/i.test(item.question) ? 'coming-soon' : undefined}
+              className="group"
+            >
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-4 text-left text-sm font-bold text-primary transition-colors hover:text-gold-strong sm:text-base [&::-webkit-details-marker]:hidden">
                 <span>{item.question}</span>
                 <Plus
                   aria-hidden="true"

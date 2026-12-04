@@ -15,6 +15,7 @@ module.exports = {
             },
             colors: {
                 background: 'hsl(var(--background))',
+                'alert-ink': 'hsl(var(--alert-ink))',
                 foreground: 'hsl(var(--foreground))',
                 card: {
                     DEFAULT: 'hsl(var(--card))',

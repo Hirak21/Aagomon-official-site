@@ -1,38 +1,132 @@
+export const HERO_LANGUAGES = [
+  {
+    id: 'as',
+    label: 'AS',
+    fullName: 'Assamese',
+    guestMessage: '“নমস্কাৰ, কাইলৈ ১টা Deluxe কোঠা খালী আছেনে?”',
+    agentReply:
+      'Room 101 (Deluxe Twin) কাইলৈ ₹2,800-ত খালী আছে। ১৫ মিনিটৰ Hold লক কৰা হৈছে — UPI লিংক আৰু Arrival PIN 482910 পঠিয়াইছো।',
+  },
+  {
+    id: 'hi',
+    label: 'HI',
+    fullName: 'Hindi',
+    guestMessage: '“Namaste, kal ke liye 1 Deluxe room khali hai kya?”',
+    agentReply:
+      'Room 101 (Deluxe Twin) kal ₹2,800 par khali hai. 15-min hold lock kar ke UPI link aur Arrival PIN 482910 bhej diya hai.',
+  },
+  {
+    id: 'en',
+    label: 'EN',
+    fullName: 'English',
+    guestMessage: '“Hi, is 1 Deluxe room available for tomorrow night?”',
+    agentReply:
+      'Room 101 (Deluxe Twin) is available tomorrow at ₹2,800. Placed a 15-min hold and issued UPI link + Arrival PIN 482910.',
+  },
+];
+
+export const AUTOPILOT_CHAPTERS = [
+  {
+    id: 'night',
+    time: '11:42 PM',
+    tag: 'Midnight Booking · WhatsApp Concierge',
+    title: 'Your desk is asleep. Enquiries still convert.',
+    summary:
+      'A traveler messages in Assamese, Hindi, or English looking for a late check-in room. Aagomon checks real availability, locks a 15-minute provisional hold so nobody double-books, sends an exact UPI payment link, and issues a 6-digit Arrival PIN once paid.',
+    proofBadge: 'LIVE · Assamese / Hindi / English + UPI Webhook + Arrival PIN',
+    roomHighlight: 'Room 101 · 15m Hold Locked',
+    telemetryLine: 'Trilingual availability quoted -> ₹1,400 UPI advance confirmed -> PIN 482910 issued',
+    outcomes: [
+      'Replies around the clock without waking the night manager',
+      'Uses confirmed room availability and property rates only — never guesses',
+      'Confirms reservation automatically on signed Razorpay / Cashfree / Meta webhooks',
+    ],
+  },
+  {
+    id: 'morning',
+    time: '08:30 AM',
+    tag: 'Morning Operations · Arrival & OTA Sync',
+    title: 'Guests verify in seconds while external calendars stay locked.',
+    summary:
+      'At breakfast check-in, the receptionist verifies the guest’s 6-digit Arrival PIN, records police-ready masked Aadhaar (last 4 digits) or Voter ID KYC with travel route details, while 2-way Booking.com & Airbnb iCal sync blocks double bookings.',
+    proofBadge: 'LIVE · Arrival PIN + Masked KYC + 2-Way OTA iCal',
+    roomHighlight: 'Room 201 · PIN 482910 Verified',
+    telemetryLine: 'Arrival PIN matched -> Masked last-4 KYC saved -> Outbound .ics calendars updated',
+    outcomes: [
+      'No unmasked Aadhaar card photos lingering on staff phones',
+      'Tokenized Booking.com & Airbnb iCal feeds refresh every 15 minutes',
+      'Multi-room stays checked in with agreed per-room tariffs from the start',
+    ],
+  },
+  {
+    id: 'afternoon',
+    time: '01:15 PM',
+    tag: 'Checkout & Turnover · Split Billing & SLA',
+    title: 'Checkout triggers housekeeping automatically and settles exact paise.',
+    summary:
+      'In-stay tea, meals, and laundry land on the guest folio automatically. At checkout, Aagomon splits mixed Cash + UPI payments cleanly with optional 2026 hotel GST, revokes the Arrival PIN, and dispatches a tracked cleaning ticket to housekeeping mobile screens.',
+    proofBadge: 'LIVE · Split Billing + Kitchen Folio Orders + Housekeeping SLA',
+    roomHighlight: 'Room 103 · TK-103 Dispatched',
+    telemetryLine: 'Cash ₹910 + UPI ₹2,310 settled -> PIN revoked -> HOUSEKEEPING_CLEAN SLA active',
+    outcomes: [
+      'Staggered early checkouts let settled rooms turn over before group departure',
+      'Housekeeping completes inspection checklists so rooms flip cleanly to Vacant Ready',
+      'Note: Standalone Restaurant POS sits on the planned roadmap; stay Kitchen folio ordering is LIVE',
+    ],
+  },
+  {
+    id: 'evening',
+    time: '09:00 PM',
+    tag: 'Owner Command · Multi-Property Switcher & Audit',
+    title: 'Close the day with verified numbers across every active property.',
+    summary:
+      'Switch cleanly between properties you own from the command header, inspect daily arrivals, collections, and exportable reports, and review every staff action inside an append-only permission-checked audit trail.',
+    proofBadge: 'LIVE (Property Switcher & Reports) · Consolidated Portfolio Rollup on Roadmap',
+    roomHighlight: 'Owner View · Active Property Audited',
+    telemetryLine: 'Daily collections reconciled -> Audit trail exported -> Role boundaries enforced',
+    outcomes: [
+      'Property switching and strict cross-property data isolation run in production today',
+      'Role-scoped views separate Owner, Manager, Reception, Housekeeping, and Accountant',
+      'Consolidated cross-property portfolio analytics rollup sits on the planned roadmap',
+    ],
+  },
+];
+
 export const AGENTIC_PILLARS = [
   {
     pillar: 'Workforce 01',
-    title: 'WhatsApp Booking & Service Concierge',
+    title: 'Trilingual WhatsApp Booking & Service Concierge',
     tag: 'Assamese · Hindi · English',
     summary:
-      'Answers guest enquiries around the clock, queries real room locks via the M2M Bridge, and closes holds without staff typing a word.',
+      'Answers guest enquiries around the clock, queries verified room availability, and closes 15-minute holds with UPI links without staff typing a word.',
     bullets: [
       'Fluent in Assamese (অসমীয়া & Romanized Axomiya), Hindi/Hinglish, and English',
-      'Places 15-minute TTL provisional holds and generates exact UPI payment links',
-      'Routes in-stay complaints straight into SLA maintenance or recovery tickets',
+      'Places 15-minute provisional holds and generates exact UPI payment links',
+      'Routes in-stay guest complaints straight into tracked maintenance or recovery tickets',
     ],
   },
   {
     pillar: 'Workforce 02',
-    title: 'Autonomous Dispatch & SLA Ticket Layer',
-    tag: 'domain_events · agent_tickets',
+    title: 'Autonomous Dispatch & Housekeeping SLA Layer',
+    tag: 'Auto-Dispatch · Room Sync',
     summary:
       'Turns operational state changes into self-assigning tasks instead of corridor chases and forgotten shift notes.',
     bullets: [
-      'Checkout (including staggered room exits) spawns HOUSEKEEPING_CLEAN tickets',
-      'Resolving a cleaning ticket returns the room to Vacant Ready automatically',
-      'Background reconciler expires stale 15-min holds and flags OTA calendar overlaps',
+      'Checkout (including staggered single-room exits) spawns tracked cleaning tickets',
+      'Completing housekeeping inspection returns rooms to Vacant Ready automatically',
+      'Background checks release expired 15-min holds and alert staff on OTA overlaps',
     ],
   },
   {
     pillar: 'Workforce 03',
-    title: 'ACID Core Ledger, OTA Sync & Operator CLI',
-    tag: 'Integer Paise · 2-Way iCal · CLI',
+    title: 'ACID Core Ledger, 2-Way OTA Sync & Operator CLI',
+    tag: 'Exact Paise · 2-Way iCal · CLI',
     summary:
-      'Backs every autonomous decision with Replica-Set ACID room locks, zero-paisa-loss splits, and tokenized external channels.',
+      'Backs every autonomous workflow with conflict-free room locks, zero-paisa-loss billing, and strict role controls.',
     bullets: [
-      'Per-room negotiated rates, PROPORTIONAL/EQUAL Cash+UPI splits, and toggleable 2026 GST',
-      '2-way tokenized OTA iCal feeds (Booking.com / Airbnb) + Website Hold Connector',
-      'UIDAI-masked Police KYC, salted-HMAC Arrival PINs, and Typer Operator CLI',
+      'Negotiated per-room rates, Proportional/Equal Cash+UPI splits & optional 2026 GST',
+      'Tokenized 2-way OTA iCal sync (Booking.com / Airbnb) + Website Booking Connector',
+      'Masked Police KYC, 6-digit Arrival PINs, Property Switcher, and Operator CLI',
     ],
   },
 ];
@@ -150,7 +244,7 @@ export const AUTONOMOUS_CHAIN_STEPS = [
     id: 'step-5',
     code: '05',
     title: 'Integer-Paise Cash + UPI Split & Audit Close',
-    agent: 'folio_math.py + super_admin/service.py',
+    agent: 'folio_math.py + audit_log',
     legacyClicks: '3 Excel reconciliation steps',
     aaasClicks: '1 confirmation tap',
     event: 'folio.settled → audit.appended',
@@ -175,30 +269,154 @@ export const AUTONOMOUS_CHAIN_STEPS = [
   },
 ];
 
+export const ECOSYSTEM_LIVE_MODULES = [
+  {
+    id: 'whatsapp-concierge',
+    badge: 'LIVE · GUEST CHANNEL',
+    span: 'lg:col-span-7',
+    title: 'Trilingual WhatsApp Booking & Service Concierge',
+    subtitle: 'Assamese · Hindi / Hinglish · English',
+    description:
+      'Replies around the clock, queries verified availability and agreed tariffs, holds rooms for 15 minutes, sends UPI deep links, and routes guest complaints into SLA tickets.',
+    highlights: ['Assamese Unicode & Romanized', '15-min provisional holds', 'Signed UPI webhooks'],
+  },
+  {
+    id: 'room-board-pins',
+    badge: 'LIVE · FRONT DESK & CHECK-IN',
+    span: 'lg:col-span-5',
+    title: 'Room Board, 6-Digit Arrival PINs & Masked KYC',
+    subtitle: 'Mobile Reception Workspace',
+    description:
+      'Instant check-in via salted 6-digit Arrival PINs, police-aligned last-4 Aadhaar / Voter ID capture, staggered multi-room checkouts, and maintenance blocks.',
+    highlights: ['Arrival PIN verification', 'Masked KYC storage', 'Staggered checkouts'],
+  },
+  {
+    id: 'split-billing-gst',
+    badge: 'LIVE · FOLIOS & BILLING',
+    span: 'lg:col-span-4',
+    title: 'Split Billing, Kitchen Folio Orders & 2026 GST',
+    subtitle: 'Exact Integer-Paise Math',
+    description:
+      'Per-room agreed rates, Proportional / Equal / Custom Cash + UPI + Card splits with zero rounding errors, toggleable 5%/18% GST, and in-stay kitchen folio posting.',
+    highlights: ['Proportional & Equal splits', 'Toggleable 2026 GST', 'Kitchen & laundry charges'],
+  },
+  {
+    id: 'housekeeping-sla',
+    badge: 'LIVE · OPERATIONS',
+    span: 'lg:col-span-4',
+    title: 'Housekeeping Turnover & SLA Tickets',
+    subtitle: 'Auto-Dispatched Checklists',
+    description:
+      'Room checkouts automatically create tracked HOUSEKEEPING_CLEAN tickets with checklists and inspection transitions right on housekeeping mobile browsers.',
+    highlights: ['Checkout auto-dispatch', 'Checklist inspection', 'Maintenance blocks'],
+  },
+  {
+    id: 'channels-cli-switching',
+    badge: 'LIVE · CHANNELS & MULTI-PROPERTY',
+    span: 'lg:col-span-4',
+    title: '2-Way OTA iCal, Website Connector & Property Switcher',
+    subtitle: 'CLI + Multi-Property Scoping',
+    description:
+      'Two-way Booking.com & Airbnb `.ics` sync every 15 minutes, CORS-locked Website Booking Connector, Operator CLI, daily/monthly reports, and active property switching.',
+    highlights: ['2-way OTA iCal feeds', 'Property Switcher', 'Operator CLI & audit logs'],
+  },
+];
+
+export const ECOSYSTEM_COMING_SOON_MODULES = [
+  {
+    id: 'portfolio-analytics',
+    title: 'Cross-Property Portfolio Analytics',
+    category: 'Multi-Property Owner Rollup',
+    description:
+      'Consolidated owner roll-up view across all properties with comparative occupancy, revenue trends, and channel attribution. (Property switching is LIVE today.)',
+  },
+  {
+    id: 'staff-attendance',
+    title: 'Staff Attendance',
+    category: 'Workforce Ops',
+    description: 'Shift-wise digital staff check-in and daily attendance verification.',
+  },
+  {
+    id: 'shift-scheduling',
+    title: 'Shift Scheduling',
+    category: 'Workforce Ops',
+    description: 'Advance morning, evening, and night handover roster planning by role.',
+  },
+  {
+    id: 'payroll',
+    title: 'Payroll',
+    category: 'Workforce Ops',
+    description: 'Monthly staff salary calculation linked directly to verified shifts and attendance.',
+  },
+  {
+    id: 'inventory-linen',
+    title: 'Inventory & Linen Tracking',
+    category: 'Housekeeping Stock',
+    description: 'Room-level linen rotation, toiletries, and housekeeping consumables tracking.',
+  },
+  {
+    id: 'restaurant-pos',
+    title: 'Standalone Restaurant POS',
+    category: 'Dining & Kitchen',
+    description:
+      'Table-service KOT and walk-in dining billing beyond today’s live stay-folio Kitchen ordering.',
+  },
+  {
+    id: 'guest-portal',
+    title: 'Guest Self-Service Portal',
+    category: 'Guest Experience',
+    description: 'Browser link for guests to preview their folio and submit service requests directly.',
+  },
+  {
+    id: 'dynamic-pricing',
+    title: 'Dynamic Pricing',
+    category: 'Revenue Controls',
+    description: 'Occupancy- and season-aware rate rules for weekends and peak bookings.',
+  },
+  {
+    id: 'loyalty-program',
+    title: 'Loyalty Programme',
+    category: 'Direct Retention',
+    description: 'Repeat guest credits and direct-stay perks across connected properties.',
+  },
+  {
+    id: 'full-accounting',
+    title: 'Full Accounting',
+    category: 'Finance Backoffice',
+    description: 'Double-entry chart of accounts, vendor ledgers, and accountant close tools.',
+  },
+  {
+    id: 'native-mobile-app',
+    title: 'Native Mobile Application',
+    category: 'Mobile Companion',
+    description: 'Dedicated Android app for owners and housekeeping teams alongside today’s responsive web OS.',
+  },
+];
+
 export const TRANSFORMATION_PAIRS = [
   {
     before: 'Legacy SaaS: Receptionists reply to WhatsApp manually and check registers',
-    after: 'Aagomon AaaS: Trilingual agent quotes, locks 15-min holds, and sends UPI links',
+    after: 'Aagomon: Trilingual agent quotes availability, holds 15 mins, and sends UPI links',
     outcome: '0 manual replies',
-    detail: 'Assamese, Hindi, and English guests get instant tool-verified availability without waiting for front-desk typing.',
+    detail: 'Assamese, Hindi, and English guests get verified answers without waiting for front-desk typing.',
   },
   {
-    before: 'Legacy SaaS: Staff copy OTA bookings by hand and attach unmasked ID photos',
-    after: 'Aagomon AaaS: 2-way iCal syncs blocks while Arrival PINs & masked KYC verify guests',
-    outcome: 'ACID locked',
-    detail: 'Salted-HMAC 6-digit PINs confirm check-ins while UIDAI-masked Aadhaar & travel logs replace risky chat forwards.',
+    before: 'Legacy SaaS: Staff copy OTA bookings by hand and forward unmasked ID photos',
+    after: 'Aagomon: 2-way iCal syncs blocks while Arrival PINs & masked KYC verify guests',
+    outcome: 'Conflict-free',
+    detail: '6-digit Arrival PINs confirm arrivals while masked last-4 Aadhaar/Voter ID logs replace risky chat forwards.',
   },
   {
-    before: 'Legacy SaaS: Managers call housekeeping and chase paper kitchen KOT slips',
-    after: 'Aagomon AaaS: Events auto-dispatch SLA cleaning tickets and post kitchen folios',
+    before: 'Legacy SaaS: Managers chase housekeeping by phone and paper kitchen KOT slips',
+    after: 'Aagomon: Checkouts auto-dispatch SLA cleaning tickets and Kitchen charges post to folios',
     outcome: 'Auto-dispatch',
-    detail: 'Checkouts immediately spawn HOUSEKEEPING_CLEAN tickets; resolving them flips rooms back to Vacant Ready.',
+    detail: 'Checkouts immediately spawn tracked HOUSEKEEPING_CLEAN tickets so inspected rooms return to sale smoothly.',
   },
   {
-    before: 'Legacy SaaS: Accountants wrestle Excel formulas for mixed Cash + UPI & GST',
-    after: 'Aagomon AaaS: Integer-paise splits & optional 2026 GST reconcile automatically',
+    before: 'Legacy SaaS: Accountants reconcile Cash + UPI splits & GST manually in Excel',
+    after: 'Aagomon: Integer-paise splits & optional 2026 GST balance automatically',
     outcome: 'Exact paise',
-    detail: 'Largest-Remainder allocations guarantee zero rounding loss across negotiated room rates and split receipts.',
+    detail: 'Largest-Remainder allocations keep every split payment accurate to the paisa across room tariffs.',
   },
 ];
 
@@ -216,7 +434,7 @@ export const WHATSAPP_SIM_SCENARIOS = [
     id: 'as-booking',
     langLabel: 'Assamese (অসমীয়া)',
     guestText: 'নমস্কাৰ, কাইলৈ ১টা Deluxe Twin কোঠা খালী আছেনে?',
-    intent: 'book_hold · Tool-grounded Bridge query',
+    intent: 'book_hold · Verified Availability Query',
     bridgeAction: 'quote_bridge_availability() → create_bridge_hold(room=101, ttl=15m)',
     agentReply:
       'নমস্কাৰ! কাইলৈ Room 101 (Deluxe Twin) ₹2,800/night-ত খালী আছে। ১৫ মিনিটৰ বাবে Hold ৰখা হৈছে — UPI লিংকৰ জৰিয়তে নিশ্চিত কৰিলেই আপোনাৰ ৬-অংকৰ Arrival PIN পাই যাব।',
@@ -227,7 +445,7 @@ export const WHATSAPP_SIM_SCENARIOS = [
     id: 'hi-issue',
     langLabel: 'Hindi / Hinglish',
     guestText: 'Room 102 mein AC thanda nahi ho raha hai, please check.',
-    intent: 'ticket_issue · Autonomous ticket dispatch',
+    intent: 'ticket_issue · Maintenance Ticket Dispatch',
     bridgeAction: 'publish_domain_event("guest.issue") → create_ticket(MAINTENANCE_FIX, room=102)',
     agentReply:
       'Aapki Room 102 ki AC request front desk aur maintenance team ko bhej di gayi hai (Ticket TK-102, 20-min SLA). Staff abhi check karne aa rahe hain.',
@@ -238,7 +456,7 @@ export const WHATSAPP_SIM_SCENARIOS = [
     id: 'en-split',
     langLabel: 'English',
     guestText: 'Hold 1 Heritage Suite for tonight, paying ₹2,000 Cash + balance UPI.',
-    intent: 'quote_and_pin · Split billing ready',
+    intent: 'quote_and_pin · Split Billing Ready',
     bridgeAction: 'folio_math.allocate_proportional() + arrival_pin.issue()',
     agentReply:
       'Heritage Suite (Room 201) is reserved under PIN 482910. Agreed rate ₹4,200/night supports split Cash + UPI settlement at the desk with optional GST.',
@@ -287,17 +505,17 @@ export const COMPARISON_ROWS = [
   {
     area: 'Booking & OTA calendars',
     traditional: 'Manual register entries and copy-pasted OTA calendar blocks',
-    aagomon: 'ACID conflict locks + 2-way tokenized OTA iCal sync with conflict tickets',
+    aagomon: 'Conflict-free room locks + 2-way tokenized OTA iCal sync with alerts',
   },
   {
     area: 'Check-in & Police KYC',
     traditional: 'Paper forms and unmasked Aadhaar photos shared over chat',
-    aagomon: 'Salted-HMAC 6-digit Arrival PINs + UIDAI-masked KYC validation',
+    aagomon: '6-digit Arrival PIN verification + UIDAI-masked KYC capture',
   },
   {
     area: 'Housekeeping & complaints',
     traditional: 'Verbal corridor updates and missed room-maintenance alerts',
-    aagomon: 'Event-driven SLA Agent Tickets synced bi-directionally with rooms',
+    aagomon: 'Auto-dispatched SLA cleaning & maintenance tickets synced to room readiness',
   },
   {
     area: 'Billing, splits & GST',
@@ -305,9 +523,9 @@ export const COMPARISON_ROWS = [
     aagomon: 'Integer-paise Proportional/Equal splits + toggleable 2026 Hotel GST (5% / 18%)',
   },
   {
-    area: 'Operator control & scale',
-    traditional: 'Passive forms requiring constant staff clicks and manual audits',
-    aagomon: 'RBAC permissions, append-only audit logs, Typer CLI & CEO Control Plane',
+    area: 'Multi-property & control',
+    traditional: 'Separate logins or un-audited manual ledger overrides',
+    aagomon: 'Property Switcher, RBAC roles, audit logs, CLI today + Owner Rollup on Roadmap',
   },
 ];
 
@@ -320,7 +538,7 @@ export const PROPERTY_SOLUTIONS = [
     description:
       'Built for family-run and corporate guest houses where small teams cannot afford missed messages, unmasked IDs, or messy Cash + UPI handovers.',
     highlights: [
-      'Non-GST default mode (gst_enabled=false) with optional 2026 5% / 18% GST toggle',
+      'Non-GST default mode with optional 2026 5% / 18% GST toggle',
       'Exact-paise Proportional / Equal Cash, UPI & Card split settlements',
       'Assamese, Hindi & English WhatsApp booking agent placing 15-min holds',
     ],
@@ -328,7 +546,7 @@ export const PROPERTY_SOLUTIONS = [
   },
   {
     id: 'homestays',
-    name: 'Homestays',
+    name: 'Homestays & Lodges',
     roomsRange: '2–12 rooms',
     headline: 'Two-way OTA iCal sync and mobile execution without enterprise bloat',
     description:
@@ -336,7 +554,7 @@ export const PROPERTY_SOLUTIONS = [
     highlights: [
       'Tokenized outbound .ics feeds (no guest PII leaked) + inbound OTA_BLOCK sync',
       'Embeddable Website Connector returning UPI + WhatsApp confirmation links',
-      'Zero booking commission on direct stays',
+      'Zero booking commission added by Aagomon on direct stays',
     ],
     focus: '2-Way iCal Sync + Website Connector + Mobile Desk',
   },
@@ -344,102 +562,102 @@ export const PROPERTY_SOLUTIONS = [
     id: 'boutique-hotels',
     name: 'Boutique Hotels',
     roomsRange: '12–30 rooms',
-    headline: 'Zero-gap coordination between reception, kitchen, and housekeeping',
+    headline: 'Connected coordination between reception, kitchen folio orders, and housekeeping',
     description:
-      'Every checkout or guest issue dispatches tracked SLA Agent Tickets automatically so rooms pass inspection before resale and kitchen orders settle cleanly.',
+      'Every checkout or guest issue dispatches tracked SLA tickets automatically so rooms pass inspection before resale and stay kitchen orders settle cleanly.',
     highlights: [
-      'Automated HOUSEKEEPING_CLEAN, MAINTENANCE_FIX & GUEST_RECOVERY tickets',
+      'Automated housekeeping, maintenance & guest-recovery SLA tickets',
       'Staggered single-room checkout for multi-room group stays',
-      'Salted-HMAC 6-digit Arrival PIN verification at arrival',
+      '6-digit Arrival PIN verification at reception check-in',
     ],
-    focus: 'Agent Ticket Service + Staggered Stays + Arrival PINs',
+    focus: 'SLA Tickets + Staggered Stays + Arrival PINs',
   },
   {
-    id: 'independent-hotels',
-    name: 'Independent Hotels',
-    roomsRange: '20–40+ rooms',
-    headline: 'Deploy full-stack Agent-as-a-Service across every shift and role',
+    id: 'multi-property',
+    name: 'Multi-Property Operators',
+    roomsRange: '20–50+ rooms',
+    headline: 'Property-isolated operations today, portfolio analytics coming next',
     description:
-      'Standardize morning, evening, and night handovers with server-enforced roles, MongoDB Replica-Set ACID allocations, Operator CLI commands, and runtime module toggles.',
+      'Manage sister properties under one account using active property switching, server-enforced roles, and Operator CLI commands—while consolidated multi-property rollups advance on the roadmap.',
     highlights: [
-      'Owner, Manager, Reception, Housekeeping, and Accountant role isolation',
-      'Typer + Rich Operator CLI (status, checkin, split-pay, tickets, ical-sync)',
-      'Per-property runtime module control & daily operational telemetry',
+      'LIVE: Active property switcher with strict cross-property isolation & audit trails',
+      'LIVE: Owner, Manager, Reception, Housekeeping, and Accountant role controls',
+      'COMING SOON: Consolidated multi-property owner analytics roll-up dashboard',
     ],
-    focus: 'ACID Core + Operator CLI + Audit Trail',
+    focus: 'Property Switcher + RBAC + Roadmap Rollup',
   },
 ];
 
 export function getCapabilityLedger() {
   return [
     {
-      capability: 'Core PMS: Reservations, Arrival PINs & UIDAI KYC',
-      stage: 'core',
-      detail: 'Always-on ACID room allocation, 6-digit HMAC Arrival PINs, and masked last-4 Aadhaar / Voter ID validation.',
+      capability: 'Core PMS: Reservations, Arrival PINs & Masked KYC',
+      stage: 'live',
+      detail: 'Room allocation locks, 6-digit Arrival PINs, and masked last-4 Aadhaar / Voter ID validation.',
     },
     {
-      capability: 'Integer-Paise Split Billing & Optional 2026 Hotel GST',
-      stage: 'core',
-      detail: 'Negotiated per-room rates, Largest-Remainder PROPORTIONAL / EQUAL / CUSTOM splits, and toggleable 5% / 18% GST.',
+      capability: 'Integer-Paise Split Billing, Kitchen Orders & 2026 GST',
+      stage: 'live',
+      detail: 'Agreed tariffs, Proportional/Equal/Custom splits, stay folio kitchen orders, and toggleable 5%/18% GST.',
     },
     {
-      capability: 'Event Dispatcher & Agent Ticket Service (SLA)',
-      stage: 'core',
-      detail: 'Checkout-triggered HOUSEKEEPING_CLEAN, MAINTENANCE_FIX & GUEST_RECOVERY tickets synced with room status.',
+      capability: 'Housekeeping Turnover & SLA Ticket Service',
+      stage: 'live',
+      detail: 'Checkout-triggered cleaning & guest issue tickets synced cleanly with room inspection status.',
     },
     {
-      capability: 'Trilingual WhatsApp Booking & Service Agent (AS / HI / EN)',
-      stage: 'toggle',
-      detail: 'Tool-grounded M2M Bridge agent placing 15-min TTL holds, UPI deep links, and HMAC Meta/Razorpay/Cashfree webhooks.',
+      capability: 'Trilingual WhatsApp Agent, 2-Way iCal & Website Connector',
+      stage: 'live',
+      detail: 'Assamese/Hindi/English 15-min holds with UPI deep links, `.ics` sync, and embeddable hold API.',
     },
     {
-      capability: '2-Way OTA iCal Sync & Public Website Connector',
-      stage: 'toggle',
-      detail: 'PII-free tokenized .ics exports, 15-min inbound OTA_BLOCK sync with conflict alerts, and embeddable hold widgets.',
+      capability: 'Property Switcher, Daily/Monthly Reports & Operator CLI',
+      stage: 'live',
+      detail: 'Active multi-property switching, exportable property reports, RBAC audit logs, and CLI tools.',
     },
     {
-      capability: 'Operator CLI, CEO Control Plane & Assisted Onboarding',
-      stage: 'pilot',
-      detail: 'Typer Operator CLI (cli/aagomon.py), super-admin per-tenant module provisioning, and register migration.',
+      capability: 'Attendance, Shifts, Payroll, Standalone POS & Portfolio Analytics',
+      stage: 'coming_soon',
+      detail: 'Upcoming roadmap suite: workforce attendance/payroll, linen inventory, restaurant POS, and portfolio roll-ups.',
     },
   ];
 }
 
 export const HOME_FAQS = [
   {
-    category: 'Agent-as-a-Service',
-    question: 'Why is Aagomon Agent-as-a-Service (AaaS) instead of traditional hotel SaaS?',
+    category: 'Agentic Hospitality OS',
+    question: 'Why does Aagomon describe itself as an Autonomous Hospitality OS rather than traditional SaaS?',
     answer:
-      'Old hotel SaaS gives your staff more dashboards and forms to click manually. Aagomon deploys an active digital workforce: a tool-grounded trilingual WhatsApp booking and service agent, an event-driven Agent Ticket Service that auto-dispatches SLA housekeeping and maintenance tickets, and an ACID-safe Core Ledger that reconciles 2-way OTA iCal sync and split Cash/UPI folios automatically.',
+      'Legacy hotel dashboards require front-desk teams to click every step manually. Aagomon pairs the core ledger (reservations, Arrival PINs, KYC, split folios, reports) with active automation: a trilingual WhatsApp booking concierge, auto-dispatched housekeeping SLA tickets, and 2-way OTA calendar synchronisation.',
   },
   {
-    category: 'Agent-as-a-Service',
+    category: 'Agentic Hospitality OS',
     question: 'Does the WhatsApp agent ever invent room rates or double-book rooms?',
     answer:
-      'No. Every availability check, negotiated rate quote, 15-minute provisional hold, and UPI payment link executes deterministically through Aagomon’s Secure Internal Bridge backed by database unique allocation locks. Language understanding handles Assamese, Hindi, and English while prices and room locks remain 100% deterministic.',
+      'No. Every availability check, room tariff quote, 15-minute provisional hold, and UPI payment link executes deterministically against verified room availability and database allocation locks. Natural-language understanding covers Assamese, Hindi, and English while room state and pricing remain deterministic.',
+  },
+  {
+    category: 'Multi-Property & Roadmap',
+    question: 'What multi-property capabilities are LIVE today versus COMING SOON?',
+    answer:
+      'Property-isolated operations and instant active property switching across sister properties are LIVE in production today, along with per-property daily and monthly reports. Consolidated multi-property owner analytics, along with Staff Attendance, Shift Scheduling, Payroll, Inventory & Linen, and Standalone Restaurant POS, sit on our clearly labeled Coming Soon roadmap.',
   },
   {
     category: 'Channels & Sync',
     question: 'How do 2-way OTA iCal sync and the Website Connector work?',
     answer:
-      'Aagomon publishes tokenized, PII-free .ics availability feeds for OTAs like Booking.com and Airbnb while syncing inbound OTA reservations every 15 minutes as conflict-checked blocks. Your property website can also connect directly via public availability and 15-minute hold endpoints with UPI and WhatsApp confirmation links.',
+      'Aagomon publishes tokenized, PII-free `.ics` availability feeds for OTAs like Booking.com and Airbnb while syncing inbound OTA bookings every 15 minutes as conflict-checked blocks. Your property website can also connect directly via our origin-locked availability and 15-minute hold connector.',
   },
   {
     category: 'Pricing',
     question: 'How much does deploying Aagomon cost?',
     answer:
-      'Indicative pilot-stage plans start at Starter (₹1,499/month or ₹14,999/year for up to 15 rooms) and Standard (₹2,499/month or ₹24,999/year for up to 30 rooms), excluding GST. One-time setup starts at ₹3,000, or ₹5,000–₹8,000 for register migration and extended staff onboarding, always confirmed in writing before onboarding.',
-  },
-  {
-    category: 'Billing & GST',
-    question: 'Can we handle non-GST guest houses, optional 2026 GST, and Cash + UPI splits?',
-    answer:
-      'Yes. Properties default to non-GST mode unless GST is enabled, with authoritative 2026 Indian hotel GST slabs (5% up to ₹7,500/night, 18% above) applied consistently across reception, WhatsApp quotes, and website holds. Multi-room stays support exact-paise Proportional, Equal, and Custom splits across Cash, UPI, and Card.',
+      'Indicative pilot plans start at Starter (₹1,499/month or ₹14,999/year for up to 15 rooms) and Standard (₹2,499/month or ₹24,999/year for up to 30 rooms), excluding GST. One-time setup starts at ₹3,000, or ₹5,000–₹8,000 for register migration and extended staff onboarding, always confirmed in writing upfront.',
   },
   {
     category: 'Access & Security',
     question: 'What devices do staff need and who owns our operational records?',
     answer:
-      'Aagomon runs in any modern browser on front-desk laptops, tablets, and staff smartphones (plus an Operator CLI for power admins), with server-enforced roles for Owner, Manager, Reception, Housekeeping, and Accountant. Your property retains full ownership of operational records with export support.',
+      'Aagomon runs in any modern mobile or desktop browser (plus an Operator CLI for technical operators), with server-enforced roles for Owner, Manager, Reception, Housekeeping, and Accountant. Your property retains full ownership of operational records with export support.',
   },
 ];

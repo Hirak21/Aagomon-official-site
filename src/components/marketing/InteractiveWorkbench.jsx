@@ -10,6 +10,7 @@ import {
   RotateCcw,
   Sparkles,
 } from 'lucide-react';
+import { BorderBeam } from '@/components/magicui/BorderBeam';
 import {
   WHATSAPP_SIM_SCENARIOS,
   WORKBENCH_INITIAL_FOLIO,
@@ -20,13 +21,13 @@ import {
 import { useGsapReveal } from '@/lib/useGsapReveal';
 
 const STATUS_BADGE = {
-  'Vacant Ready': 'bg-success-soft text-success border-success/30',
-  Occupied: 'bg-brand-soft text-brand border-brand/25',
-  'Vacant Dirty': 'bg-warning-soft text-warning border-warning/30',
-  Inspection: 'bg-info-soft text-info border-info/30',
+  'Vacant Ready': 'bg-success-soft text-success border-success/35',
+  Occupied: 'bg-brand-soft text-alert-ink border-[#E05A4A]/40',
+  'Vacant Dirty': 'bg-warning-soft text-warning border-warning/35',
+  Inspection: 'bg-info-soft text-info border-info/35',
   Reserved: 'bg-gold-soft text-gold-strong border-gold/40',
   '15m Hold': 'bg-gold-soft text-gold-strong border-gold/40',
-  'OTA Block': 'bg-info-soft text-info border-info/30',
+  'OTA Block': 'bg-info-soft text-info border-info/35',
 };
 
 const TABS = [
@@ -214,29 +215,33 @@ export function InteractiveWorkbench() {
       id="workbench"
       ref={sectionRef}
       aria-labelledby="workbench-title"
-      className="border-t border-border bg-background py-20 sm:py-28"
+      className="border-t border-border bg-[var(--surface-background,#3D332B)] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div data-reveal className="max-w-3xl">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-gold-strong">
-            Interactive AaaS Sandbox
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-gold-strong">
+            Act III · Interactive Operating System Sandbox
           </p>
           <h2
             id="workbench-title"
-            className="mt-3 font-display text-3xl font-semibold leading-[1.1] tracking-[-0.025em] text-primary sm:text-4xl"
+            className="mt-3 font-display text-3xl font-semibold leading-[1.08] tracking-[-0.025em] text-foreground sm:text-5xl"
           >
-            Test the live agent layer against sample rooms and folios.
+            Test rooms, WhatsApp holds, Arrival PINs, SLA tickets, and split billing live.
           </h2>
           <p className="mt-4 max-w-[62ch] text-base leading-7 text-muted-foreground">
-            Trigger a WhatsApp booking hold, escalate a maintenance ticket,
-            verify Arrival PIN 482910, or split Cash + UPI balances while
-            domain events update synchronously across tabs.
+            Trigger a WhatsApp hold, complete a housekeeping checklist, verify
+            PIN 482910, or settle Cash + UPI folios while live telemetry updates across tabs.
           </p>
         </div>
 
-        <div data-reveal className="mt-10 overflow-hidden rounded-2xl border border-border bg-card shadow-raised">
+        <div
+          data-reveal
+          className="relative mt-10 overflow-hidden rounded-2xl border border-gold/30 bg-[var(--surface-card,#463A30)] shadow-raised"
+        >
+          <BorderBeam size={260} duration={13} colorFrom="#F2C97D" colorTo="#8F2418" />
+
           {/* Simulator header bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-background/60 px-5 py-3.5 sm:px-6">
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-border bg-[var(--surface-secondary,#4B3E34)] px-5 py-3.5 sm:px-6">
             <div className="flex flex-wrap items-center gap-3">
               <span className="font-mono text-xs font-bold uppercase tracking-[0.12em] text-gold-strong">
                 Sample Property · Demo Data
@@ -249,7 +254,7 @@ export function InteractiveWorkbench() {
             <button
               type="button"
               onClick={resetWorkbench}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 text-xs font-semibold text-primary hover:bg-secondary/70"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border bg-secondary px-3.5 text-xs font-semibold text-foreground hover:border-gold/40 hover:bg-card"
             >
               <RotateCcw aria-hidden="true" className="h-3.5 w-3.5" />
               Reset sample
@@ -259,8 +264,8 @@ export function InteractiveWorkbench() {
           {/* Interactive workflow tabs */}
           <div
             role="tablist"
-            aria-label="Aagomon AaaS interactive views"
-            className="flex flex-wrap gap-1 border-b border-border bg-background/35 px-4 py-2.5 sm:px-6"
+            aria-label="Aagomon interactive OS views"
+            className="relative z-10 flex flex-wrap gap-1.5 border-b border-border bg-[var(--surface-background,#40352D)] px-4 py-2.5 sm:px-6"
           >
             {TABS.map(({ id, label, Icon }) => {
               const selected = activeTab === id;
@@ -275,8 +280,8 @@ export function InteractiveWorkbench() {
                   onClick={() => setActiveTab(id)}
                   className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-3.5 text-xs font-bold transition-colors sm:px-4 sm:text-sm ${
                     selected
-                      ? 'bg-primary text-primary-foreground'
-                      : 'text-muted-foreground hover:bg-secondary/70 hover:text-primary'
+                      ? 'bg-gold text-gold-foreground'
+                      : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
                   }`}
                 >
                   <Icon aria-hidden="true" className="h-4 w-4" />
@@ -287,7 +292,7 @@ export function InteractiveWorkbench() {
           </div>
 
           {/* Tab panels */}
-          <div className="p-5 sm:p-7">
+          <div className="relative z-10 p-5 sm:p-7">
             {activeTab === 'rooms' && (
               <div role="tabpanel" id="panel-rooms" aria-labelledby="tab-rooms" className="space-y-5">
                 <div className="flex flex-wrap gap-1.5">
@@ -298,8 +303,8 @@ export function InteractiveWorkbench() {
                       onClick={() => setRoomFilter(status)}
                       className={`min-h-11 rounded-md border px-3 text-xs font-semibold ${
                         roomFilter === status
-                          ? 'border-primary bg-primary text-primary-foreground'
-                          : 'border-border bg-background/60 text-muted-foreground hover:bg-card hover:text-primary'
+                          ? 'border-gold bg-gold text-gold-foreground'
+                          : 'border-border bg-secondary/70 text-muted-foreground hover:border-gold/30 hover:text-foreground'
                       }`}
                     >
                       {status}
@@ -366,7 +371,7 @@ export function InteractiveWorkbench() {
                           <button
                             type="button"
                             onClick={() => updateRoom(room.number, 'Vacant Ready', null, `room.released_ready(room=${room.number})`)}
-                            className="min-h-11 w-full rounded-lg bg-primary px-3 text-xs font-bold text-primary-foreground hover:bg-brand"
+                            className="min-h-11 w-full rounded-lg bg-gold px-3 text-xs font-bold text-gold-foreground hover:bg-gold-strong"
                           >
                             Approve → Vacant Ready
                           </button>
@@ -375,7 +380,7 @@ export function InteractiveWorkbench() {
                           <button
                             type="button"
                             onClick={() => setActiveTab('checkin')}
-                            className="min-h-11 w-full rounded-lg bg-brand px-3 text-xs font-bold text-white hover:bg-brand-hover"
+                            className="min-h-11 w-full rounded-lg bg-gold px-3 text-xs font-bold text-gold-foreground hover:bg-gold-strong"
                           >
                             Open Arrival PIN Check-in
                           </button>
@@ -384,7 +389,7 @@ export function InteractiveWorkbench() {
                           <button
                             type="button"
                             onClick={() => updateRoom(room.number, 'Reserved', 'UPI Confirmed · PIN 719402', `webhook.upi_confirmed(room=${room.number}, pin=719402)`)}
-                            className="min-h-11 w-full rounded-lg bg-brand px-3 text-xs font-bold text-white hover:bg-brand-hover"
+                            className="min-h-11 w-full rounded-lg bg-gold px-3 text-xs font-bold text-gold-foreground hover:bg-gold-strong"
                           >
                             Simulate UPI Webhook → Confirm
                           </button>
@@ -423,14 +428,14 @@ export function InteractiveWorkbench() {
                         }}
                         className={`min-h-11 w-full rounded-xl border p-4 text-left ${
                           active
-                            ? 'border-brand bg-brand-soft/65'
-                            : 'border-border bg-background/60 hover:bg-card'
+                            ? 'border-gold/60 bg-gold-soft/75'
+                            : 'border-border bg-secondary/70 hover:bg-secondary'
                         }`}
                       >
                         <p className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-gold-strong">
                           {sc.langLabel}
                         </p>
-                        <p className="mt-1 text-sm font-bold text-primary">
+                        <p className="mt-1 font-assamese text-sm font-bold text-foreground">
                           “{sc.guestText}”
                         </p>
                       </button>
@@ -438,13 +443,13 @@ export function InteractiveWorkbench() {
                   })}
                 </div>
 
-                <div className="flex flex-col justify-between rounded-xl border border-border bg-background/60 p-5">
+                <div className="flex flex-col justify-between rounded-xl border border-border bg-[var(--surface-background,#40352D)] p-5">
                   <div className="space-y-4">
                     <div>
                       <span className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-info">
                         {activeScenario.intent}
                       </span>
-                      <p className="mt-2 rounded-lg border border-border bg-card px-3.5 py-2.5 font-mono text-xs text-primary">
+                      <p className="mt-2 rounded-lg border border-border bg-card px-3.5 py-2.5 font-mono text-xs text-foreground">
                         {activeScenario.bridgeAction}
                       </p>
                     </div>
@@ -453,7 +458,7 @@ export function InteractiveWorkbench() {
                       <p className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-gold-strong">
                         Deterministic WhatsApp Agent Reply
                       </p>
-                      <p className="mt-2 text-sm leading-6 text-foreground">
+                      <p className="mt-2 font-assamese text-sm leading-6 text-foreground">
                         {activeScenario.agentReply}
                       </p>
                     </div>
@@ -469,7 +474,7 @@ export function InteractiveWorkbench() {
                     <button
                       type="button"
                       onClick={runAgentAction}
-                      className="min-h-12 w-full rounded-lg bg-brand px-4 text-sm font-bold text-white hover:bg-brand-hover"
+                      className="min-h-12 w-full rounded-lg bg-gold px-4 text-sm font-bold text-gold-foreground hover:bg-gold-strong"
                     >
                       {activeScenario.effectLabel}
                     </button>
@@ -536,7 +541,7 @@ export function InteractiveWorkbench() {
                     <button
                       type="button"
                       onClick={completeCheckIn201}
-                      className="min-h-12 w-full rounded-lg bg-brand px-4 text-sm font-bold text-white hover:bg-brand-hover"
+                      className="min-h-12 w-full rounded-lg bg-gold px-4 text-sm font-bold text-gold-foreground hover:bg-gold-strong"
                     >
                       {checkedIn201
                         ? 'Checked in — Room 201 is now Occupied'
@@ -603,7 +608,7 @@ export function InteractiveWorkbench() {
                       </div>
                     ))}
                   </div>
-                  <p className="tabular mt-4 text-xs font-bold text-brand">
+                  <p className="tabular mt-4 text-xs font-bold text-gold-strong">
                     Current Room 102 Subtotal: {formatInr(subtotal)} ({folioItems.length} line items)
                   </p>
                 </div>
@@ -639,7 +644,7 @@ export function InteractiveWorkbench() {
                           className={`min-h-11 rounded-lg px-3.5 text-xs font-bold ${
                             ticket.stage === 'Resolved'
                               ? 'bg-success-soft text-success'
-                              : 'bg-primary text-primary-foreground hover:bg-brand'
+                              : 'bg-gold text-gold-foreground hover:bg-gold-strong'
                           }`}
                         >
                           {ticket.stage === 'Dirty'
@@ -719,7 +724,7 @@ export function InteractiveWorkbench() {
                     </div>
                     <div className="flex items-center justify-between rounded-lg border border-border bg-gold-soft/50 px-4 py-3">
                       <span className="text-sm font-bold text-primary">Balance Due</span>
-                      <span className={`tabular text-lg font-extrabold ${balanceDue === 0 ? 'text-success' : 'text-brand'}`}>
+                      <span className={`tabular text-lg font-extrabold ${balanceDue === 0 ? 'text-success' : 'text-gold-strong'}`}>
                         {balanceDue === 0 ? 'Settled (₹0)' : formatInr(balanceDue)}
                       </span>
                     </div>
@@ -756,7 +761,7 @@ export function InteractiveWorkbench() {
                       type="button"
                       onClick={settleEqualSplit}
                       disabled={balanceDue === 0}
-                      className="min-h-12 w-full rounded-lg bg-brand px-4 text-sm font-bold text-white hover:bg-brand-hover disabled:opacity-50"
+                      className="min-h-12 w-full rounded-lg bg-gold px-4 text-sm font-bold text-gold-foreground hover:bg-gold-strong disabled:opacity-50"
                     >
                       {balanceDue === 0 ? 'Folio Settled cleanly' : 'Settle Balance 50/50 (Cash + UPI)'}
                     </button>

@@ -55,6 +55,26 @@ describe('marketing routes render distinct pages', () => {
     });
   }
 
+  it('displays transparent Coming Soon roadmap modules alongside live operational features on ProductPage', async () => {
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    const mod = await import('./marketing/ProductPage');
+    const Page = mod.default;
+
+    act(() => root.render(<Page />));
+    const roadmap = container.querySelector('[data-testid="product-roadmap-section"]');
+    expect(roadmap).toBeTruthy();
+    expect(roadmap?.textContent).toContain('COMING SOON');
+    expect(roadmap?.textContent).toContain('Staff Attendance');
+    expect(roadmap?.textContent).toContain('Cross-Property Portfolio Analytics');
+    expect(roadmap?.textContent).toContain('Standalone Restaurant POS');
+    expect(container.textContent).not.toMatch(/Puspanjali/i);
+
+    act(() => root.unmount());
+    container.remove();
+  });
+
   it('never exposes the pilot property name on a marketing page', async () => {
     for (const [, load] of PAGES) {
       const container = document.createElement('div');

@@ -1,7 +1,7 @@
 import { SeoHead } from '@/components/seo/SeoHead';
 import { breadcrumbJsonLd, webPageJsonLd } from '@/lib/seo';
 
-// Privacy and terms for the public site. Honest pilot-stage wording: no
+// Privacy and terms for the public site. Authentic pilot-stage wording: no
 // claims of certifications or compliance programmes that do not exist.
 
 const PRIVACY = {
@@ -121,7 +121,7 @@ export default function LegalPage({ kind = 'privacy' }) {
   const doc = CONTENT[kind] || PRIVACY;
 
   return (
-    <div className="animate-fade-up">
+    <div className="animate-fade-up bg-background text-foreground">
       <SeoHead
         title={`${doc.title} | Aagomon Hospitality OS`}
         description={doc.intro}
@@ -139,32 +139,34 @@ export default function LegalPage({ kind = 'privacy' }) {
         ]}
       />
 
-      <section className="border-b border-border/80">
-        <div className="mx-auto max-w-3xl px-5 py-12 sm:px-8 sm:py-16">
-          <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-gold-strong">
+      <section className="aagomon-dusk-atmosphere border-b border-border bg-background">
+        <div className="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-gold-strong">
             Legal
           </p>
-          <h1 className="mt-4 font-display text-3xl font-semibold leading-[1.08] tracking-[-0.02em] text-primary sm:text-4xl">
+          <h1 className="mt-4 font-display text-3xl font-semibold leading-[1.08] tracking-[-0.025em] text-foreground sm:text-5xl">
             {doc.title}
           </h1>
-          <p className="mt-3 text-sm font-semibold text-muted-foreground">{doc.updated}</p>
+          <p className="mt-3 text-sm font-semibold text-gold-strong">{doc.updated}</p>
           <p className="mt-5 text-base leading-7 text-muted-foreground">{doc.intro}</p>
         </div>
       </section>
 
-      <article className="mx-auto max-w-3xl px-5 py-10 sm:px-8">
-        {doc.sections.map((section, index) => (
-          <section key={section.h} className="mt-8 first:mt-0">
-            <h2 className="text-base font-extrabold text-foreground sm:text-lg">
-              {index + 1}. {section.h}
-            </h2>
-            {section.p.map((paragraph) => (
-              <p key={paragraph} className="mt-3 text-sm leading-7 text-muted-foreground sm:text-base">
-                {paragraph}
-              </p>
-            ))}
-          </section>
-        ))}
+      <article className="mx-auto max-w-3xl px-5 py-12 sm:px-8 sm:py-16">
+        <div className="divide-y divide-border rounded-2xl border border-border bg-[var(--surface-card,#463A30)] p-6 shadow-card sm:p-10">
+          {doc.sections.map((section, index) => (
+            <section key={section.h} className="py-6 first:pt-0 last:pb-0">
+              <h2 className="font-display text-lg font-semibold text-foreground sm:text-xl">
+                {index + 1}. {section.h}
+              </h2>
+              {section.p.map((paragraph) => (
+                <p key={paragraph} className="mt-3 text-sm leading-7 text-muted-foreground sm:text-base">
+                  {paragraph}
+                </p>
+              ))}
+            </section>
+          ))}
+        </div>
       </article>
     </div>
   );

@@ -42,8 +42,10 @@ const setValue = (container, id, value) => {
   const proto = field instanceof window.HTMLTextAreaElement
     ? window.HTMLTextAreaElement.prototype
     : window.HTMLInputElement.prototype;
-  Object.getOwnPropertyDescriptor(proto, 'value').set.call(field, value);
-  field.dispatchEvent(new Event('input', { bubbles: true }));
+  act(() => {
+    Object.getOwnPropertyDescriptor(proto, 'value').set.call(field, value);
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+  });
 };
 
 const flush = () => act(async () => {});

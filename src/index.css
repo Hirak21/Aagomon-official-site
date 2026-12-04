@@ -1,248 +1,115 @@
-/* AAGOMON visual tokens — aligned to the approved dashboard reference */
-:root {
-  --aagomon-logo-brown: #4B1C03;
-  --aagomon-brand: #5B160D;
-  --aagomon-brand-hover: #431007;
-  --aagomon-brand-soft: #F8EDE3;
-  --aagomon-logo-panel: #FFF8EE;
-  --aagomon-canvas: #FCFBF9;
-  --aagomon-surface: #FFFFFF;
-  --aagomon-surface-muted: #FAF8F6;
-  --aagomon-text: #2B1A16;
-  --aagomon-text-muted: #6E5643;
-  --aagomon-border: #EAE5E1;
-  --aagomon-gold: #C58D43;
-  --aagomon-success: #2A7954;
-  --aagomon-info: #2562A7;
-  --aagomon-warning: #A25C07;
-  --aagomon-danger: #B34B43;
-
-  --aagomon-font: 'Inter Variable', Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --aagomon-radius-card: 13px;
-  --aagomon-radius-nav: 12px;
-  --aagomon-radius-button: 10px;
-  --aagomon-shadow-card:
-    0 1px 3px rgba(43, 26, 22, 0.05),
-    0 5px 16px rgba(43, 26, 22, 0.025);
-
-  --aagomon-sidebar-width: 270px;
-  --aagomon-sidebar-logo-width: 150px;
-  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Apply these only to the app shell; preserve the existing component behavior */
-.aagomon-app {
-  color: var(--aagomon-text);
-  background: var(--aagomon-canvas);
-  font-family: var(--aagomon-font);
-}
-
-.aagomon-sidebar {
-  width: var(--aagomon-sidebar-width);
-  background: var(--aagomon-surface);
-  border-right: 1px solid var(--aagomon-border);
-}
-
-/* Sidebar logo header: cream panel, logo centred, sized by its own aspect
-   ratio so it is never stretched, clipped or letterboxed. */
-.aagomon-sidebar-brand {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px 16px;
-  background: var(--aagomon-logo-panel);
-  border-bottom: 1px solid var(--aagomon-border);
-  overflow: hidden;
-}
-
-.aagomon-sidebar-brand img,
-.aagomon-sidebar-brand__logo {
-  display: block;
-  width: 100%;
-  max-width: var(--aagomon-sidebar-logo-width);
-  height: auto;
-  object-fit: contain;
-  object-position: center;
-}
-
-.aagomon-nav {
-  padding: 32px 8px 12px;
-}
-
-.aagomon-nav-item {
-  min-height: 56px;
-  border-radius: var(--aagomon-radius-nav);
-  color: var(--aagomon-text);
-  background: transparent;
-  transition: background-color 150ms ease, color 150ms ease;
-  font-size: 11px;
-  padding: 0 8px;
-}
-
-.aagomon-nav-item:hover:not([aria-current="page"]) {
-  background: var(--aagomon-brand-soft);
-  color: var(--aagomon-text);
-}
-
-.aagomon-nav-item[aria-current="page"],
-.aagomon-nav-item[data-active="true"] {
-  color: #FFFFFF;
-  background: var(--aagomon-brand);
-}
-
-.aagomon-nav-item[aria-current="page"] svg,
-.aagomon-nav-item[data-active="true"] svg {
-  color: #FFFFFF;
-}
-
-.aagomon-card {
-  background: var(--aagomon-surface);
-  border: 1px solid var(--aagomon-border);
-  border-radius: var(--aagomon-radius-card);
-  box-shadow: var(--aagomon-shadow-card);
-}
-
-/* Tactile double-bezel frame in warm cream & sand-beige tokens */
-.aagomon-frame {
-  border-radius: 1.5rem;
-  border: 1px solid hsl(var(--border));
-  background: hsl(var(--secondary) / 0.72);
-  padding: 0.375rem;
-  box-shadow: var(--shadow-card);
-}
-
-.aagomon-frame-core {
-  border-radius: calc(1.5rem - 0.375rem);
-  border: 1px solid hsl(var(--border));
-  background: hsl(var(--card));
-}
-
-.aagomon-primary-button {
-  color: #FFFFFF;
-  background: var(--aagomon-brand);
-  border-radius: var(--aagomon-radius-button);
-}
-
-.aagomon-primary-button:hover {
-  background: var(--aagomon-brand-hover);
-}
-
-@media (max-width: 900px) {
-  :root {
-    --aagomon-sidebar-width: 248px;
-    --aagomon-sidebar-logo-width: 140px;
-  }
-}
-
-/* Tailwind directives */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /*
-  AAGOMON Design System - Warm Architectural Hospitality
-  Palette: warm cream, soil brown, maroon, WCAG-verified brass gold
-  All values HSL space-separated for Tailwind hsl() consumption.
+  AAGOMON Flagship Design System — Dusk Hospitality Command
+  Primary Canvas (~75%): Walnut Dusk (#3A3029) with layered walnut surfaces
+  Accents: Burnished Gold (#DBA84B / #F2C97D), Assamese Crimson (#8F2418 / #E05A4A)
+  Daylight Contrast Band (~25%): Warm Alabaster (#F4EFE6) via [data-surface="daylight"]
 */
 
 @layer base {
   :root {
-    --background: 36 33% 97%;        /* Warm Cream #FAF8F5 */
-    --foreground: 28 66% 18%;        /* Soil Brown #4C2C10 */
-    --card: 0 0% 100%;
-    --card-foreground: 28 66% 18%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 28 66% 18%;
+    --background: 24.71 17.17% 19.41%; /* #3A3029 */
+    --foreground: 37.78 52.94% 90.00%; /* #F3E9D8 */
+    --card: 27.27 18.64% 23.14%; /* #463A30 */
+    --card-foreground: 37.78 52.94% 90.00%; /* #F3E9D8 */
+    --popover: 27.27 17.74% 24.31%; /* #493D33 */
+    --popover-foreground: 37.78 52.94% 90.00%; /* #F3E9D8 */
 
-    --primary: 28 66% 18%;           /* Soil Brown */
-    --primary-foreground: 36 33% 97%;
-    --secondary: 36 22% 94%;         /* Warm Stone */
-    --secondary-foreground: 28 30% 30%;
-    --muted: 39 15% 88%;             /* Sand Beige */
-    --muted-foreground: 28 26% 40%;  /* #80644B — 5.09:1 on canvas, WCAG AA */
-    --accent: 42 60% 93%;
-    --accent-foreground: 28 66% 24%;
+    --primary: 37.78 52.94% 90.00%; /* #F3E9D8 */
+    --primary-foreground: 24.71 17.17% 19.41%; /* #3A3029 */
+    --secondary: 28.70 17.83% 25.29%; /* #4C4035 */
+    --secondary-foreground: 37.30 45.68% 84.12%; /* #E9DBC4 */
+    --muted: 30.00 17.14% 27.45%; /* #52463A */
+    --muted-foreground: 37.14 28.00% 70.59%; /* #C9B99F */
+    --accent: 27.69 19.12% 26.67%; /* #514337 */
+    --accent-foreground: 39 82% 72%;   /* #F2C97D */
 
-    --gold: 41 62% 54%;              /* Brass Gold border/trim */
-    --gold-strong: 38 72% 30%;       /* #845B15 — 5.68:1 on canvas, 5.35:1 on gold-soft */
-    --gold-soft: 42 60% 93%;         /* #F8F1E2 */
-    --gold-foreground: 36 33% 98%;
+    --gold: 39 67% 58%;                /* #DBA84B Burnished Brass Gold */
+    --gold-strong: 39 82% 72%;         /* #F2C97D Gold Highlight */
+    --gold-soft: 38 38% 14%;           /* Deep bronze highlight well */
+    --gold-foreground: 31.58 28.36% 13.14%; /* #2B2218 */
 
-    /* AAGOMON brand accents (warm maroon) */
-    --brand: 7 75% 20%;              /* #59160D */
-    --brand-hover: 7 77% 16%;        /* #431007 */
-    --brand-soft: 30 44% 95%;        /* #F8EDE3 */
+    --brand: 6 71% 33%;                /* #8F2418 Deep Assamese Crimson */
+    --brand-hover: 6 67% 40%;          /* #B33224 */
+    --brand-soft: 6 48% 16%;
 
-    --nav-idle: 20 20% 32%;          /* #4A3B33 */
+    --nav-idle: 37.14 28.00% 70.59%; /* #C9B99F */
 
-    --success: 152 48% 32%;          /* #2A7954 — 5.0:1 on canvas */
-    --success-soft: 150 42% 93%;
-    --warning: 33 92% 33%;           /* #A25C07 — 4.87:1 on canvas */
-    --warning-soft: 42 92% 92%;
-    --destructive: 357 87% 44%;      /* #D20F18 — 5.18:1 on canvas */
-    --destructive-foreground: 36 33% 97%;
-    --destructive-soft: 357 60% 95%;
-    --info: 212 64% 40%;             /* #2562A7 — 5.85:1 on canvas */
-    --info-soft: 212 60% 94%;
-    --clean: 182 46% 30%;
-    --clean-soft: 182 42% 93%;
+    --success: 152 54% 52%;            /* #42C789 crisp emerald */
+    --success-soft: 152 38% 14%;
+    --warning: 38 85% 60%;             /* #F0AE3E warm amber */
+    --warning-soft: 36 45% 15%;
+    --destructive: 6 74% 58%;          /* #E05A4A Crimson Alert */
+    --alert-ink: 7 81% 81%;
+    --destructive-foreground: 38 40% 93%;
+    --destructive-soft: 6 48% 16%;
+    --info: 210 78% 66%;               /* #65AAF0 */
+    --info-soft: 212 45% 15%;
+    --clean: 182 48% 52%;
+    --clean-soft: 182 35% 14%;
 
-    --sidebar: 222 46% 10%;
-    --sidebar-hover: 221 40% 16%;
-    --sidebar-foreground: 218 20% 78%;
-    --sidebar-active: 40 30% 97%;
+    --sidebar: 24.71 17.17% 19.41%; /* #3A3029 */
+    --sidebar-hover: 28.70 17.83% 25.29%; /* #4C4035 */
+    --sidebar-foreground: 37.14 28.00% 70.59%; /* #C9B99F */
+    --sidebar-active: 39 67% 58%;
 
-    --border: 39 15% 84%;            /* Sand Beige */
-    --input: 39 15% 80%;
-    --ring: 38 72% 30%;
+    --border: 29.09 17.84% 36.27%; /* #6D5C4C */
+    --input: 32.31 16.88% 45.29%; /* #877560 */
+    --ring: 39 67% 58%;                /* #DBA84B focus outline */
     --radius: 0.75rem;
 
-    --chart-1: 28 66% 24%;
-    --chart-2: 41 62% 54%;
-    --chart-3: 152 48% 32%;
-    --chart-4: 212 64% 40%;
-    --chart-5: 357 87% 44%;
-
-    --shadow-card: 0 1px 2px hsl(28 66% 18% / 0.05), 0 4px 16px -4px hsl(28 66% 18% / 0.08);
-    --shadow-raised: 0 8px 30px -8px hsl(28 66% 18% / 0.16);
-    --transition-smooth: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    --border-metallic: rgba(235, 214, 178, 0.14);
+    --shadow-card: 0 18px 42px -24px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(235, 214, 178, 0.06);
+    --shadow-raised: 0 28px 64px -26px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(219, 168, 75, 0.14);
+    --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .dark {
-    --background: 30 5% 9%;
-    --foreground: 36 2% 94%;
-    --card: 30 5% 12%;
-    --card-foreground: 36 2% 94%;
-    --popover: 30 5% 12%;
-    --popover-foreground: 36 2% 94%;
-    --primary: 36 2% 96%;
-    --primary-foreground: 30 5% 12%;
-    --secondary: 30 4% 17%;
-    --secondary-foreground: 36 2% 94%;
-    --muted: 30 4% 17%;
-    --muted-foreground: 36 2% 64%;
-    --accent: 30 4% 19%;
-    --accent-foreground: 41 62% 80%;
-    --gold: 41 62% 60%;
-    --gold-strong: 41 66% 62%;
-    --gold-soft: 30 5% 18%;
-    --brand: 7 68% 34%;
-    --brand-hover: 7 70% 40%;
-    --brand-soft: 30 6% 18%;
-    --nav-idle: 36 2% 68%;
-    --success: 150 45% 45%;
-    --success-soft: 152 35% 14%;
-    --warning: 38 90% 52%;
-    --warning-soft: 36 60% 14%;
-    --destructive: 357 87% 52%;
-    --destructive-soft: 357 60% 15%;
-    --info: 212 70% 60%;
-    --info-soft: 212 45% 15%;
-    --clean: 182 45% 45%;
-    --clean-soft: 182 35% 13%;
-    --border: 30 5% 21%;
-    --input: 30 5% 25%;
-    --ring: 41 62% 60%;
+  /* Deliberate Warm Alabaster Daylight Contrast Band (~25% pacing) */
+  :root[data-theme='light'],
+  [data-surface='daylight'] {
+    color-scheme: light;
+    --background: 38.57 38.89% 92.94%; /* #F4EFE6 */
+    --foreground: 31.58 28.36% 13.14%; /* #2B2218 */
+    --card: 40.00 100.00% 98.24%; /* #FFFCF6 */
+    --card-foreground: 31.58 28.36% 13.14%; /* #2B2218 */
+    --popover: 40.00 100.00% 98.24%; /* #FFFCF6 */
+    --popover-foreground: 31.58 28.36% 13.14%; /* #2B2218 */
+    --primary: 31.58 28.36% 13.14%; /* #2B2218 */
+    --primary-foreground: 38.57 38.89% 92.94%; /* #F4EFE6 */
+    --secondary: 38.18 34.37% 87.45%; /* #EAE2D4 */
+    --secondary-foreground: 32.31 30.23% 16.86%; /* #382C1E */
+    --muted: 40.00 31.03% 82.94%; /* #E1D8C6 */
+    --muted-foreground: 33.16 21.59% 34.51%; /* #6B5A45 */
+    --accent: 39 58% 89%;
+    --accent-foreground: 31.58 28.36% 13.14%; /* #2B2218 */
+    --gold: 39 67% 58%; /* #DBA84B */
+    --gold-strong: 36.97 63.06% 30.78%; /* #805A1D */
+    --gold-soft: 39 58% 89%;
+    --gold-foreground: 31.58 28.36% 13.14%; /* #2B2218 */
+    --brand: 6 71% 33%;                /* #8F2418 Assamese Crimson */
+    --brand-hover: 6 74% 27%;
+    --brand-soft: 8 50% 94%;
+    --success: 152 48% 30%;
+    --success-soft: 150 42% 92%;
+    --warning: 33 88% 32%;
+    --warning-soft: 42 90% 91%;
+    --alert-ink: 6 67% 36%;
+    --destructive: 6 71% 42%;
+    --destructive-soft: 6 60% 94%;
+    --info: 212 64% 38%;
+    --info-soft: 212 60% 93%;
+    --clean: 174 62% 26%;
+    --clean-soft: 174 32% 89%;
+    --border: 37.89 28.36% 73.73%; /* #CFC1A9 */
+    --input: 35.45 18.80% 54.12%; /* #A08E74 */
+    --ring: 36.97 63.06% 30.78%; /* #805A1D */
+    --shadow-card: 0 1px 3px rgba(19, 17, 15, 0.05), 0 14px 32px -18px rgba(19, 17, 15, 0.14);
+    --shadow-raised: 0 24px 48px -22px rgba(19, 17, 15, 0.22);
+    color: hsl(var(--foreground));
+    background-color: hsl(var(--background));
   }
 }
 
@@ -250,15 +117,23 @@
   * {
     @apply border-border;
   }
+  html:not([data-theme='light']) { color-scheme: dark; }
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-behavior: smooth;
+    scrollbar-color: hsl(var(--gold-strong) / .5) hsl(var(--background));
+    scrollbar-width: thin;
   }
   body {
     @apply bg-background text-foreground;
-    font-family: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-size: 15px;
+    font-family: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  ::selection {
+    background: rgba(219, 168, 75, 0.28);
+    color: #2B2218;
   }
   .font-display {
     font-family: 'Lora Variable', 'Noto Serif Bengali', Georgia, serif;
@@ -275,12 +150,6 @@
   }
 }
 
-@layer base {
-  [data-debug-wrapper="true"] {
-    display: contents !important;
-  }
-}
-
 @layer utilities {
   .shadow-card {
     box-shadow: var(--shadow-card);
@@ -294,16 +163,36 @@
   .text-balance {
     text-wrap: balance;
   }
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
+  .text-pretty {
+    text-wrap: pretty;
   }
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+  .aagomon-hardware-frame {
+    border: 1px solid rgba(235, 214, 178, 0.14);
+    background: linear-gradient(180deg, #493C33 0%, #40352D 100%);
+    box-shadow: var(--shadow-raised);
+  }
+  .aagomon-dusk-atmosphere {
+    background-image:
+      radial-gradient(62% 48% at 50% 0%, rgba(219, 168, 75, 0.12) 0%, rgba(143, 36, 24, 0.06) 44%, transparent 80%);
   }
 }
 
-/* Subtle fixed film grain for paper substrate depth (GPU-safe) */
+/* Tactile walnut bezel chassis */
+.aagomon-frame {
+  border-radius: 1.35rem;
+  border: 1px solid rgba(235, 214, 178, 0.14);
+  background: rgba(76, 64, 53, 0.85);
+  padding: 0.375rem;
+  box-shadow: var(--shadow-card);
+}
+
+.aagomon-frame-core {
+  border-radius: calc(1.35rem - 0.375rem);
+  border: 1px solid rgba(235, 214, 178, 0.12);
+  background: hsl(var(--card));
+}
+
+/* Subtle fixed atmospheric grain (GPU-safe, non-blocking) */
 .aagomon-paper-grain::after {
   content: '';
   position: fixed;
@@ -328,7 +217,22 @@ textarea:focus-visible {
 button,
 a,
 summary {
-  transition: background-color var(--transition-smooth), color var(--transition-smooth), border-color var(--transition-smooth), box-shadow var(--transition-smooth), transform var(--transition-smooth), opacity var(--transition-smooth);
+  transition: background-color 220ms var(--ease-editorial), color 220ms var(--ease-editorial), border-color 220ms var(--ease-editorial), box-shadow 220ms var(--ease-editorial), transform 220ms var(--ease-editorial), opacity 220ms var(--ease-editorial);
+}
+
+@keyframes aagomon-beam-flow {
+  from {
+    stroke-dashoffset: 156;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes aagomon-border-beam {
+  to {
+    offset-distance: 100%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -342,9 +246,12 @@ summary {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .aagomon-border-beam-runner {
+    display: none;
+  }
 }
 
-/* Print support: only .print-area is visible when printing */
+/* Print support */
 @media print {
   body * {
     visibility: hidden;
@@ -366,4 +273,67 @@ summary {
   .no-print {
     display: none !important;
   }
+}
+
+/* Theme-aware surfaces retain the original walnut shades in dark mode. */
+:root[data-theme='light'] {
+  --surface-background: hsl(var(--background));
+  --surface-card: hsl(var(--card));
+  --surface-secondary: hsl(var(--secondary));
+}
+
+:root[data-theme='light'] .aagomon-dusk-atmosphere {
+  background-image: radial-gradient(62% 48% at 50% 0%, hsl(var(--gold) / .11), transparent 80%);
+}
+
+:root[data-theme='light'] .aagomon-hardware-frame,
+:root[data-theme='light'] .aagomon-frame {
+  background: hsl(var(--secondary));
+  border-color: hsl(var(--border));
+}
+
+.floating-theme,
+.floating-whatsapp {
+  position: fixed;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 45;
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border-width: 1px;
+  border-radius: 50%;
+}
+
+.floating-theme {
+  left: max(1rem, env(safe-area-inset-left));
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+}
+
+.floating-whatsapp {
+  right: max(1rem, env(safe-area-inset-right));
+  background: #315d44;
+  border-color: #74907c;
+  color: white;
+}
+
+.floating-whatsapp:hover { background: #254934; }
+
+/* Brass is darker for readable text on Alabaster. Button fills keep their gold. */
+:root[data-theme='light'] .text-gold { color: hsl(var(--gold-strong)); }
+:root[data-theme='light'] .hover\:bg-gold-strong:hover { background-color: #e5b963; }
+
+@media print {
+  .floating-theme,
+  .floating-whatsapp { display: none; }
+}
+
+.whatsapp-icon {
+  display: grid;
+  width: 23px;
+  height: 23px;
+  place-items: center;
+  border: 1.5px solid currentColor;
+  border-radius: 50% 50% 50% 4px;
 }
